@@ -1,0 +1,1 @@
+**Dica 2: o que está errado.** O script só calcula a duração quando `inicio` e `fim` caem no **mesmo dia**. A sessão em que a máquina ficou ligada o fim de semana inteiro começa na sexta e termina na segunda — e é justo ela, a mais cara, que fica de fora.

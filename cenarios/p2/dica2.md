@@ -1,0 +1,1 @@
+**Dica 2: o que está errado.** O script pega os 7 primeiros da lista. Como o object storage devolve as chaves em ordem alfabética, os 7 primeiros são as datas **mais antigas** — então ele guarda o que devia jogar fora e apaga os retratos recentes. A conta não cai porque os antigos continuam lá.

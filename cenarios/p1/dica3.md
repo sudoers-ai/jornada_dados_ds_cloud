@@ -1,0 +1,1 @@
+**Dica 3: como resolver.** Some a duração de **todas** as sessões, sem olhar o dia: `(fim - inicio)` em horas. Multiplique o total por R$ 3,00 e grave `total_horas` e `custo_total` em `relatorio/custo_maquina.json`.

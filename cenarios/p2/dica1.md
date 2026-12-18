@@ -1,0 +1,1 @@
+**Dica 1: onde olhar.** Liste as datas sob `historico/` e veja quais o script manteve (em `relatorio/retencao.json`). Ele manteve 7, mas repare **quais** 7: são as mais recentes ou as mais antigas?

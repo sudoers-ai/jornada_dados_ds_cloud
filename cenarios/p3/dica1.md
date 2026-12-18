@@ -1,0 +1,1 @@
+**Dica 1: onde olhar.** `consumo/diario.csv` tem o gasto de cada dia já corrido (menos que 30). Veja a `projecao_mensal` que o script gravou e refaça a conta à mão: gasto até agora ÷ dias já corridos × 30. Bate?

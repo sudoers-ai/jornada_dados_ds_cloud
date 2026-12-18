@@ -1,0 +1,1 @@
+**Dica 3: como resolver.** Projete por `gasto_ate_agora / dias_corridos * 30`. Grave `gasto_ate_agora`, `projecao_mensal` e `estoura_orcamento` (verdadeiro se a projeção passar de R$ 500) em `relatorio/projecao.json`.

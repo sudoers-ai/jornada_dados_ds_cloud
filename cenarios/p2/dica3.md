@@ -1,0 +1,1 @@
+**Dica 3: como resolver.** Ordene as datas e fique com as **7 maiores** (as mais recentes); apague o resto. Grave em `relatorio/retencao.json` a lista `mantidos` (as 7 datas) e `removidos` (quantos saíram).

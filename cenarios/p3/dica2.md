@@ -1,0 +1,1 @@
+**Dica 2: o que está errado.** O script divide o gasto por 30 (o mês inteiro), mas só tem dados de uma parte do mês. Dividir por 30 em vez dos dias já corridos achata a projeção — por isso o alerta nunca acende, mesmo indo para o estouro.

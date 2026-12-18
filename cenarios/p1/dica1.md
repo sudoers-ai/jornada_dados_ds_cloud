@@ -1,0 +1,1 @@
+**Dica 1: onde olhar.** Some à mão a duração de cada sessão de `uso/sessoes.csv` (`fim - inicio`) e compare com o total que o seu script deu. Dá diferente. Olhe sessão por sessão: qual delas o script está deixando de fora da conta?
