@@ -1,0 +1,1 @@
+**Dica 2: o que está errado.** O script monta a chave com `datetime.date.today()`: `relatorios/vendas-2026-09-01.csv`, por exemplo. Todo dia é uma chave diferente, e o painel procura sempre em `relatorios/vendas.csv`. Keys derivadas de `today()`/`now()` são uma armadilha clássica na nuvem: o arquivo nunca está onde quem lê espera.

@@ -1,0 +1,1 @@
+**Dica 1: onde olhar.** Rode `make rodar f=chamados/j1.py` e leia a última linha do erro. Ele diz um caminho de arquivo (`/home/ana/...`) que não existe nesta máquina. O dado não está num arquivo local: está no object storage, no balde `chamados`, em `entrada/pedidos.parquet`.

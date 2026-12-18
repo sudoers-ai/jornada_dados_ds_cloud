@@ -1,0 +1,1 @@
+**Dica 3: como resolver.** Grave em parquet mesmo: troque as duas últimas linhas por `nuvem.escrever_parquet(df, nuvem.CHAMADOS, "export/pedidos.parquet")` (ela serializa em parquet e já cuida do `seek(0)` do buffer). Rode `make rodar f=chamados/j3.py` e `make conferir c=j3`.

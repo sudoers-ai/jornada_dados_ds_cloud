@@ -1,0 +1,1 @@
+**Dica 2: o que está errado.** O script faz `pickle.dumps(df)` e sobe esses bytes com o nome `export/pedidos.parquet`. A extensão diz parquet, mas o conteúdo é um pickle do pandas. Quem usa `read_parquet` (o parceiro) não consegue abrir. Extensão não converte formato: o conteúdo precisa ser parquet de verdade.

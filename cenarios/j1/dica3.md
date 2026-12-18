@@ -1,0 +1,1 @@
+**Dica 3: como resolver.** Troque a linha da leitura por `df = nuvem.ler_parquet(nuvem.CHAMADOS, "entrada/pedidos.parquet")` (o `from liga import nuvem` já está no arquivo). O resto do script continua igual. Rode `make rodar f=chamados/j1.py` e `make conferir c=j1`.

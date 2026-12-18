@@ -1,0 +1,1 @@
+**Dica 1: onde olhar.** O objeto existe, mas o parceiro não abre. Tente você mesmo: `nuvem.ler_parquet(nuvem.CHAMADOS, "export/pedidos.parquet")` — dá erro. O problema não é o upload em si, é o **formato** do que foi gravado.
