@@ -9,6 +9,7 @@
 - [Aula 07 - Metodologia CRISP-DM](https://www.youtube.com/watch?v=lYmb30gK3DU)
 - [02 - DataLake - Sudoers](https://www.youtube.com/watch?v=QnKoXtrKfgs)
 - [Zonas Data Lake](https://www.youtube.com/watch?v=LepiBOeFaIk)
+- [Cloud  A Revolução Tecnológica para Negócios](https://www.youtube.com/shorts/-9fWGyLAz_I) — corte rápido
 <!-- videos:fim -->
 
 ## A história

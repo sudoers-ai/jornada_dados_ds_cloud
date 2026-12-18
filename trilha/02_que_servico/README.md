@@ -6,6 +6,7 @@
 ## 🎬 Vídeos desta etapa
 
 - [Aula 10 - Uso da Cloud](https://www.youtube.com/watch?v=jYb3bO_-6sA)
+- [Cloud Computing  A Revolução da Infraestrutura como Serviço](https://www.youtube.com/shorts/4_xWeCiYYB0) — corte rápido
 <!-- videos:fim -->
 
 ## A história

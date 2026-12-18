@@ -236,7 +236,7 @@ Vídeos do canal da Sudoers que explicam a base do que esta disciplina põe em
 prática. São opcionais.
 
 <!-- videos:inicio apoio -->
-## 📚 Material de apoio
+## 🎬 Cortes de apoio
 
 Cortes rápidos que ajudam no dia a dia.
 
@@ -294,3 +294,13 @@ Este projeto está licenciado sob a **Licença SUDOERS**.
 ---
 
 # ➡️ Comece em [trilha/01_dados_no_storage/README.md](./trilha/01_dados_no_storage/README.md)
+
+<!-- videos:inicio aprofundar -->
+## Para aprofundar
+
+Aulas e artigos mais longos, para quem quer ir além da trilha.
+
+**Protocolos da conexão**
+
+- [Capítulo 2: As Rotas do Comércio e os Protocolos da Conexão](https://medium.com/@aquino.vale/cap%C3%ADtulo-2-as-rotas-do-com%C3%A9rcio-e-os-protocolos-da-conex%C3%A3o-5638d79707ac) — artigo
+<!-- videos:fim aprofundar -->
