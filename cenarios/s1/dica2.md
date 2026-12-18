@@ -1,0 +1,1 @@
+**Dica 2: o que está errado.** O dado pessoal (nome, CPF, e-mail, telefone) entrou junto com o dado de trabalho: colunas num parquet e num CSV, e um campo dentro de um JSON. Tirar de um lugar só não resolve — e **mascarar ou renomear a coluna não conta como tirar**.

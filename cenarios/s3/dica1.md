@@ -1,0 +1,1 @@
+**Dica 1: onde olhar.** Liste `codigo/` (`nuvem.listar(nuvem.CHAMADOS, "codigo/")`). A chave aparece em mais de um arquivo: um `.py`, um `.ini` e um trecho de notebook. Procure a string da chave em cada um deles.

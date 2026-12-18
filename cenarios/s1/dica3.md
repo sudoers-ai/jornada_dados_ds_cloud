@@ -1,0 +1,1 @@
+**Dica 3: como resolver.** Em cada objeto, remova o que identifica a pessoa e regrave no mesmo lugar, mantendo o resto (as linhas e as colunas de trabalho). Deletar o objeto inteiro só se ele não tiver nada útil. No fim, **varra `time/` de novo** e confirme que nenhum objeto tem mais CPF.

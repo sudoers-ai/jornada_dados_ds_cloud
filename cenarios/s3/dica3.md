@@ -1,0 +1,1 @@
+**Dica 3: como resolver.** Em cada arquivo, troque o valor escrito por uma referência à variável de ambiente (ex.: `os.getenv("AWS_SECRET_ACCESS_KEY")`), mantendo o resto do arquivo. Depois **varra `codigo/`** e confirme que a chave não aparece em lugar nenhum.

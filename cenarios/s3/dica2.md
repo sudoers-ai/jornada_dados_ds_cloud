@@ -1,0 +1,1 @@
+**Dica 2: o que está errado.** Esconder não é tirar: comentar a linha, mascarar com `****` ou simplesmente apagar a linha não resolve — ou a chave continua no arquivo, ou o código fica sem de onde ler a credencial. A credencial tem que passar a vir de uma variável de ambiente.

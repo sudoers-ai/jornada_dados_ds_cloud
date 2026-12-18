@@ -1,0 +1,1 @@
+**Dica 1: onde olhar.** Liste tudo o que está sob `time/` (`nuvem.listar(nuvem.CHAMADOS, "time/")`). O dado pessoal não está num arquivo só: olhe o parquet de análise, a lista de clientes (CSV) e as notas (JSON) — formatos diferentes, mesmo problema.

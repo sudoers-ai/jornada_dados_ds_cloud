@@ -1,0 +1,1 @@
+**Dica 2: o que está errado em quase toda tentativa.** Gasto some de dois jeitos: a linha sem projeto é descartada, ou o preço de armazenamento acaba aplicado como se fosse computacao. Aí a soma dos projetos não fecha com o total da fatura.

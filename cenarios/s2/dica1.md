@@ -1,0 +1,1 @@
+**Dica 1: onde olhar.** Leia `custos/eventos.csv`. Para cada linha, o custo é `preco[tipo] * quantidade` (computacao R$ 3,00/h, armazenamento R$ 0,10/GB). Some por projeto. Repare nas linhas com `projeto` em branco.

@@ -1,0 +1,1 @@
+**Dica 3: como resolver.** Troque o `projeto` em branco por `compartilhado`, calcule `custo = preco[tipo] * quantidade`, agrupe por projeto e some. Grave cada projeto e `_total` (a soma de tudo) em `rateio/por_projeto.json`. Confira que a soma dos projetos é igual ao `_total`.
