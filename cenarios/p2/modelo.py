@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-Chamado p2: a limpeza do histórico, da Elisa.
+Chamado p2: a lista de retencao do historico, da Elisa.
 
-Mantém os retratos mais recentes e apaga os mais antigos. Rode:
+Monta mantidos (os recentes) e remover (os antigos). Rode:
 
     make rodar f=chamados/p2.py
 """
@@ -15,12 +15,10 @@ datas = sorted({k[len(PREFIXO):].split("/")[0]
                 for k in nuvem.listar(nuvem.CHAMADOS, PREFIXO)})
 
 # BUG: fica com os 7 PRIMEIROS da lista ordenada - que sao os mais ANTIGOS.
-# Assim apaga os retratos recentes e deixa os velhos (a conta nao cai).
-manter = datas[:MANTER]
-remover = [d for d in datas if d not in manter]
-for d in remover:
-    nuvem.apagar(nuvem.CHAMADOS, "%s%s/dados.parquet" % (PREFIXO, d))
+# A limpeza entao guarda os velhos e remove os recentes, e a conta nao cai.
+mantidos = datas[:MANTER]
+remover = [d for d in datas if d not in mantidos]
 
-nuvem.escrever_json({"mantidos": manter, "removidos": len(remover)},
+nuvem.escrever_json({"mantidos": mantidos, "remover": remover},
                     nuvem.CHAMADOS, "relatorio/retencao.json")
-print("mantidos:", manter, "removidos:", len(remover))
+print("mantidos:", mantidos, "remover:", remover)

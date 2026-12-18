@@ -1,1 +1,1 @@
-**Dica 3: como resolver.** Ordene as datas e fique com as **7 maiores** (as mais recentes); apague o resto. Grave em `relatorio/retencao.json` a lista `mantidos` (as 7 datas) e `removidos` (quantos saíram).
+**Dica 3: como resolver.** Ordene as datas e ponha as **7 maiores** (as mais recentes) em `mantidos`; todas as outras vão para `remover`. Grave as duas listas em `relatorio/retencao.json`.
