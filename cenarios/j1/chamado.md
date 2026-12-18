@@ -1,6 +1,6 @@
 # O notebook só roda na minha máquina
 
-**De:** Ana, cientista de dados da Liga
+**De:** Bianca, de Dados & BI
 
 > Fiz uma análise que conta os pedidos por estado e deixei o script em
 > `chamados/j1.py`. Na minha máquina roda liso, mas quando o pessoal tenta

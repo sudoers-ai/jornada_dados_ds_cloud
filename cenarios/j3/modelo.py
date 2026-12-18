@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Chamado j3: a exportação dos pedidos para o parceiro, da Carla.
+Chamado j3: a exportação dos pedidos para o parceiro, da Bianca.
 
 Serializa os pedidos e sobe para o object storage em export/pedidos.parquet. Rode:
 

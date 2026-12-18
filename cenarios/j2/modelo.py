@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Chamado j2: o relatório de vendas por categoria, do Bruno.
+Chamado j2: o relatório de vendas por categoria, da Bianca.
 
 Soma o valor_total por categoria e sobe para o object storage. Rode:
 

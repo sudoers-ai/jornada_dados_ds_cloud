@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Chamado j1: a análise de pedidos por estado, da Ana.
+Chamado j1: a análise de pedidos por estado, da Bianca.
 
 Conta os pedidos por estado (uf_compra) e grava o resultado no object storage,
 em saida/por_uf.json (balde chamados). Rode:
@@ -13,7 +13,7 @@ import pandas as pd
 
 from liga import nuvem
 
-# o arquivo so existe na maquina da Ana: por isso o script quebra em qualquer
+# o arquivo so existe na maquina da Bianca: por isso o script quebra em qualquer
 # outra maquina. Os dados ja estao no object storage, em entrada/pedidos.parquet.
 caminho = "/home/ana/Downloads/pedidos.parquet"
 df = pd.read_parquet(caminho)

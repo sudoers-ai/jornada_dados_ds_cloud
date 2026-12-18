@@ -1,6 +1,6 @@
 # A fatura do storage não para de subir
 
-**De:** Elisa, engenheira de dados da Liga
+**De:** Bianca, de Dados & BI
 
 > Todo dia o pipeline guarda um retrato da base no object storage, em
 > `historico/AAAA-MM-DD/dados.parquet` (balde `chamados`). A conta do

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Chamado p2: a lista de retencao do historico, da Elisa.
+Chamado p2: a lista de retencao do historico, da Bianca.
 
 Monta mantidos (os recentes) e remover (os antigos). Rode:
 

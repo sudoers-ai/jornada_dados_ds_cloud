@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Chamado p1: a conta das horas da máquina sob demanda, do Diego.
+Chamado p1: a conta das horas da máquina sob demanda, da Teresa.
 
 Soma as horas de uso a partir do registro de sessões e grava o custo. Rode:
 

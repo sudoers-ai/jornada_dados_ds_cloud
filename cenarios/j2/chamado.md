@@ -1,6 +1,6 @@
 # O relatório de vendas sumiu do lugar
 
-**De:** Bruno, analista de BI da Liga
+**De:** Bianca, de Dados & BI
 
 > Montei um script que gera o relatório de vendas por categoria e sobe para o
 > object storage (`chamados/j2.py`). O painel do time lê sempre de

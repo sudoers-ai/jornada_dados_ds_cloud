@@ -1,6 +1,6 @@
 # O parceiro não consegue abrir o arquivo que mandamos
 
-**De:** Carla, engenheira de dados da Liga
+**De:** Bianca, de Dados & BI
 
 > Exportei os pedidos para o parceiro e subi para o object storage
 > (`chamados/j3.py`), em `export/pedidos.parquet` (balde `chamados`). O script

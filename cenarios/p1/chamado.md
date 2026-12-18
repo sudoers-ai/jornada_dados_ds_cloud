@@ -1,6 +1,6 @@
 # A máquina ficou ligada o fim de semana
 
-**De:** Diego, líder de dados da Liga
+**De:** Teresa, diretora de Operações
 
 > Alugamos uma máquina sob demanda para treinar o modelo (R$ 3,00 a hora). No
 > fim do mês a fatura veio bem maior do que a conta que eu tinha fechado, e

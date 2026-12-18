@@ -1,6 +1,6 @@
 # Vazou a chave de acesso dentro do código
 
-**De:** Igor, segurança da informação da Liga
+**De:** Marta, da Prevenção a Fraude
 
 > Num pente-fino achamos a **chave de acesso do object storage escrita no meio
 > do código** que está no balde `chamados`, sob `codigo/` — e em mais de um

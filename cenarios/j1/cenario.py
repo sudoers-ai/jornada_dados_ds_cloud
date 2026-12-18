@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""j1: o script da Ana le os dados de um caminho local, que so existe na maquina dela."""
+"""j1: o script da Bianca le os dados de um caminho local, que so existe na maquina dela."""
 import os
 
 import pandas as pd
