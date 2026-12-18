@@ -146,13 +146,13 @@ testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA te
 	@$(NO_JUPYTER) python -W ignore tests/testar_cenarios.py $(if $(s),--solucoes saida/solucoes); r=$$?; rm -rf saida/solucoes; exit $$r
 
 # -------------------------------------------------------- provas (publico/privado)
-testar-sem-solucao: ## (prova publica) etapas e chamados reprovam sem nada feito + docs
+testar-sem-solucao: subir ## (prova publica) etapas e chamados reprovam sem nada feito + docs
 	@bash scripts/esperar.sh
 	@$(PY) tests/testar_sem_solucao.py
 	@$(MAKE) --no-print-directory testar-cenarios
 	@$(MAKE) --no-print-directory testar-docs
 
-testar-com-solucao: ## (prova privada) aplica SOLUCOES=<pasta>: solucoes aprovam, erradas reprovam
+testar-com-solucao: subir ## (prova privada) aplica SOLUCOES=<pasta>: solucoes aprovam, erradas reprovam
 	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=<pasta das solucoes>" && exit 1)
 	@$(MAKE) --no-print-directory testar-trilha
 	@$(MAKE) --no-print-directory testar-cenarios s=$(SOLUCOES)
