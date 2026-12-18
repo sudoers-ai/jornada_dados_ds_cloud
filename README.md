@@ -54,7 +54,7 @@ o trabalho da sua máquina e colocá-lo na nuvem**, com as decisões que vêm ju
 
 * [ ] **Docker** e **Docker Compose v2**
 * [ ] **`make`** — todos os comandos da trilha começam com ele
-* [ ] ~3 GB de RAM livres e ~3 GB de disco
+* [ ] ~4 GB de RAM livres e ~6 GB de disco (as ferramentas da Jornada já vêm prontas na imagem)
 * [ ] Um navegador (o JupyterLab abre nele)
 
 > **Você não precisa instalar Python, Jupyter, MinIO nem conta de nuvem.** Tudo
@@ -104,15 +104,24 @@ make verificar
 
 Ele confere o Docker, as portas (9181, 9182, 9191 e 9192) e a memória.
 
-### 4. Suba o ambiente
+### 4. Instale as ferramentas e suba o ambiente
+
+```bash
+make instalar
+```
 
 ```bash
 make subir
 ```
 
-Na primeira vez ele monta a imagem (alguns minutos), sobe o object storage, o
-JupyterLab e a API, cria os baldes e gera os dados da Liga na sua máquina. No
+`make instalar` baixa as ferramentas prontas da Jornada (só na primeira vez;
+depois ficam guardadas no seu computador). `make subir` sobe o object storage,
+o JupyterLab e a API, cria os baldes e gera os dados da Liga na sua máquina. No
 fim, mostra os endereços.
+
+> Se um dia aparecer "há versão nova", é porque a Jornada melhorou as
+> ferramentas. Enquanto você estiver no meio de um chamado, nada muda. Quando
+> quiser atualizar, feche os chamados abertos e rode `make atualizar`.
 
 ### 5. Abra o JupyterLab
 
