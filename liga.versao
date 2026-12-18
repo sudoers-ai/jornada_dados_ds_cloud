@@ -1,0 +1,5 @@
+# A versao da familia de imagens e do momento de dados que este curso usa.
+# Nao edite a mao: o docker compose le estas variaveis (ghcr.io/sudoers-ai/...).
+# Trocar de versao e por "make atualizar" (fecha os chamados abertos antes).
+FAMILIA=2027.1
+MOMENTO=v1-padrao-2026-09

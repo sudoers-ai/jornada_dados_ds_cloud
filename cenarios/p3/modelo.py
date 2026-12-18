@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Chamado p3: o monitor de orçamento, do Fábio.
+Chamado p3: o monitor de orçamento, da Rafaela.
 
 Projeta o gasto do mês e acende o alerta se passar do teto. Rode:
 

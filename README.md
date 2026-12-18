@@ -54,7 +54,7 @@ o trabalho da sua máquina e colocá-lo na nuvem**, com as decisões que vêm ju
 
 * [ ] **Docker** e **Docker Compose v2**
 * [ ] **`make`** — todos os comandos da trilha começam com ele
-* [ ] ~3 GB de RAM livres e ~3 GB de disco
+* [ ] ~4 GB de RAM livres e ~6 GB de disco (as ferramentas da Jornada já vêm prontas na imagem)
 * [ ] Um navegador (o JupyterLab abre nele)
 
 > **Você não precisa instalar Python, Jupyter, MinIO nem conta de nuvem.** Tudo
@@ -104,15 +104,24 @@ make verificar
 
 Ele confere o Docker, as portas (9181, 9182, 9191 e 9192) e a memória.
 
-### 4. Suba o ambiente
+### 4. Instale as ferramentas e suba o ambiente
+
+```bash
+make instalar
+```
 
 ```bash
 make subir
 ```
 
-Na primeira vez ele monta a imagem (alguns minutos), sobe o object storage, o
-JupyterLab e a API, cria os baldes e gera os dados da Liga na sua máquina. No
+`make instalar` baixa as ferramentas prontas da Jornada (só na primeira vez;
+depois ficam guardadas no seu computador). `make subir` sobe o object storage,
+o JupyterLab e a API, cria os baldes e gera os dados da Liga na sua máquina. No
 fim, mostra os endereços.
+
+> Se um dia aparecer "há versão nova", é porque a Jornada melhorou as
+> ferramentas. Enquanto você estiver no meio de um chamado, nada muda. Quando
+> quiser atualizar, feche os chamados abertos e rode `make atualizar`.
 
 ### 5. Abra o JupyterLab
 
@@ -226,24 +235,22 @@ Os baldes da disciplina:
 Vídeos do canal da Sudoers que explicam a base do que esta disciplina põe em
 prática. São opcionais.
 
-**Antes de começar**
-- [Falando sobre Cloud](https://www.youtube.com/watch?v=KUecjxoa4AQ&list=PLD3-a_5KsN3k7ZFM6GK-Ju7lf4grBcLtI) (14 min) — o que é computação em nuvem
-- [Metodologia CRISP-DM](https://www.youtube.com/watch?v=lYmb30gK3DU&list=PLG3GQy8QFLFg) (29 min) — onde a nuvem entra num projeto de dados
+<!-- videos:inicio apoio -->
+## 🎬 Cortes de apoio
 
-**Antes da etapa 1 — o notebook fora da máquina**
-- [Data Lake](https://www.youtube.com/watch?v=QnKoXtrKfgs&list=PLD3-a_5KsN3k7ZFM6GK-Ju7lf4grBcLtI) (11 min) — por que o dado sai da máquina e vai para o armazenamento
-- [Zonas do Data Lake](https://www.youtube.com/watch?v=LepiBOeFaIk&list=PLD3-a_5KsN3k7ZFM6GK-Ju7lf4grBcLtI) (24 min) — como organizar os baldes (cru, trabalho, entregas)
+Cortes rápidos que ajudam no dia a dia.
 
-**Antes da etapa 2 — que serviço usar**
-- [Uso da Cloud](https://www.youtube.com/watch?v=jYb3bO_-6sA&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) (3 min) — como a nuvem entra no dia a dia do time
+**Cloud e IA em 1 minuto**
 
-**Antes da etapa 3 — privacidade**
-- [Governança de Dados](https://www.youtube.com/watch?v=SaSXiymcBUE&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) (7 min) — quem pode ver o quê, e por quê
+- [Cloud  A Revolução Tecnológica para Negócios](https://www.youtube.com/shorts/-9fWGyLAz_I)
+- [Cloud Computing  A Revolução da Infraestrutura como Serviço](https://www.youtube.com/shorts/4_xWeCiYYB0)
+- [Cloud-Hybrid é o novo normal](https://www.youtube.com/shorts/wAEfPiUsmBk)
+- [Data Centers e Computação Distribuída  Nova Era](https://www.youtube.com/shorts/eoNOCNRgxjU)
+- [A IA É ESSENCIAL PARA TODAS AS EMPRESAS](https://www.youtube.com/shorts/8GQnKjAV8bM)
+<!-- videos:fim apoio -->
 
-**Antes da etapa 4 — implantação**
-- [O que é um pipeline de Machine Learning](https://www.youtube.com/watch?v=7H4eg46n2qo&list=PLG3GQy8QFLFg) (6 min) — do treino ao modelo que responde
-
-> A etapa 5 (a escolha) não tem vídeo próprio no canal: siga pelo roteiro.
+> As etapas 1 a 4 apontam cada uma os seus vídeos. A etapa 5 (a escolha) não tem
+> vídeo próprio no canal: siga pelo roteiro.
 
 Deixe seu like e comentário nos vídeos do YouTube, isso ajuda e incentiva nosso trabalho.
 
@@ -287,3 +294,17 @@ Este projeto está licenciado sob a **Licença SUDOERS**.
 ---
 
 # ➡️ Comece em [trilha/01_dados_no_storage/README.md](./trilha/01_dados_no_storage/README.md)
+
+<!-- videos:inicio aprofundar -->
+## Para aprofundar
+
+Aulas e artigos mais longos, para quem quer ir além da trilha.
+
+**Protocolos da conexão**
+
+- [Capítulo 2: As Rotas do Comércio e os Protocolos da Conexão](https://medium.com/@aquino.vale/cap%C3%ADtulo-2-as-rotas-do-com%C3%A9rcio-e-os-protocolos-da-conex%C3%A3o-5638d79707ac) — artigo
+
+**A nuvem e a evolução humana**
+
+- [A Revolução da Cloud e a Evolução Humana: Um Paralelo Inesperado](https://medium.com/@aquino.vale/a-revolu%C3%A7%C3%A3o-da-cloud-e-a-evolu%C3%A7%C3%A3o-humana-um-paralelo-inesperado-1bb4329a1f5e) — artigo
+<!-- videos:fim aprofundar -->

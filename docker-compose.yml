@@ -1,14 +1,19 @@
 # ==========================================================================
 # Liga Sudoers - Cloud para Data Science e IA
 #
-#   minio      armazenamento de objetos compativel com S3: os dados saem da
-#              sua maquina e passam a morar na "nuvem" (aqui, na sua maquina)
-#   jupyter    JupyterLab com pandas, scikit-learn e boto3: onde voce trabalha
-#   api        FastAPI que serve o modelo guardado no object storage (etapa 4)
+#   minio       armazenamento de objetos compativel com S3: os dados saem da
+#               sua maquina e passam a morar na "nuvem" (aqui, na sua maquina)
+#   jupyter     JupyterLab com pandas, scikit-learn e boto3: onde voce trabalha
+#   api         FastAPI que serve o modelo guardado no object storage (etapa 4)
+#   liga-dados  servico de uso unico: (re)gera dados/ a partir do MOMENTO da
+#               Liga. O "make subir" NAO o inicia; quem o usa e o
+#               "make restaurar-momento".
 #
-# Repositorio AUTOCONTIDO: nao depende de nenhum outro repo no ar, nem de
-# conta, cartao ou nuvem de verdade. As portas so ficam visiveis na sua
-# maquina (127.0.0.1). Os dois servicos Python usam a MESMA imagem.
+# As imagens Python vem da FAMILIA 2027.1 (ghcr.io/sudoers-ai/liga-jupyter), a
+# mesma de todas as disciplinas. A versao fica em liga.versao (FAMILIA e
+# MOMENTO). Repositorio AUTOCONTIDO: nao depende de nenhum outro repo no ar,
+# nem de conta, cartao ou nuvem de verdade. As portas so ficam visiveis na sua
+# maquina (127.0.0.1).
 # ==========================================================================
 name: jornada_dados_ds_cloud
 
@@ -37,14 +42,15 @@ services:
     networks: [ds_cloud_net]
 
   jupyter:
-    build: ./ferramentas
-    image: jornada_dados_ds_cloud/ferramentas
+    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA:-2027.1}
     container_name: ds_cloud_jupyter
     # roda com o SEU usuario: os notebooks que voce salvar continuam seus
     user: "${UID:-1000}:${GID:-1000}"
     environment:
       TZ: America/Sao_Paulo
       PYTHONPATH: /app
+      HOME: /tmp
+      MPLCONFIGDIR: /tmp/matplotlib
       # o endereco e as chaves do object storage (iguais aos da AWS, de proposito)
       AWS_ENDPOINT_URL: http://minio:9000
       AWS_ACCESS_KEY_ID: sudoers
@@ -59,6 +65,16 @@ services:
     volumes:
       - ./:/app
     working_dir: /app
+    command:
+      - jupyter
+      - lab
+      - --ip=0.0.0.0
+      - --port=8888
+      - --no-browser
+      - --IdentityProvider.token=
+      - --ServerApp.password=
+      - --ServerApp.root_dir=/app
+      - --LabApp.default_url=/lab/tree/notebooks
     depends_on:
       minio:
         condition: service_healthy
@@ -70,12 +86,13 @@ services:
     networks: [ds_cloud_net]
 
   api:
-    image: jornada_dados_ds_cloud/ferramentas
+    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA:-2027.1}
     container_name: ds_cloud_api
     user: "${UID:-1000}:${GID:-1000}"
     environment:
       TZ: America/Sao_Paulo
       PYTHONPATH: /app
+      HOME: /tmp
       AWS_ENDPOINT_URL: http://minio:9000
       AWS_ACCESS_KEY_ID: sudoers
       AWS_SECRET_ACCESS_KEY: sudoers-liga-123
@@ -95,6 +112,23 @@ services:
       interval: 5s
       timeout: 5s
       retries: 60
+    networks: [ds_cloud_net]
+
+  # servico de uso unico: (re)gera os dados do momento em dados/.
+  # o "make subir" nao o inicia; quem o usa e o "make restaurar-momento".
+  liga-dados:
+    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA:-2027.1}
+    container_name: ds_cloud_dados
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      TZ: America/Sao_Paulo
+      PYTHONPATH: /app
+      HOME: /tmp
+    volumes:
+      - ./:/app
+    working_dir: /app
+    command: ["python", "gerador/gerar_dados.py", "--saida", "dados"]
+    restart: "no"
     networks: [ds_cloud_net]
 
 networks:

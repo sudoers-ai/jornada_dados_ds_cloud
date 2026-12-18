@@ -30,3 +30,9 @@ Fecha com **Etapa 5 conferida**: o plano tem todos os campos, a criptografia
 está ligada nos dois pontos, o acesso é o mínimo necessário, o orçamento cabe no
 teto e a sua justificativa está lá. 🏁 Trilha completa — siga para os
 [desafios](../../desafios/desafios.md).
+
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Cloud-Hybrid é o novo normal](https://www.youtube.com/shorts/wAEfPiUsmBk) — corte rápido
+<!-- videos:fim -->

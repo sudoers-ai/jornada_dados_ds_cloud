@@ -1,6 +1,6 @@
 # O notebook só roda na minha máquina
 
-**De:** Ana, cientista de dados da Liga
+**De:** Bianca, de Dados & BI
 
 > Fiz uma análise que conta os pedidos por estado e deixei o script em
 > `chamados/j1.py`. Na minha máquina roda liso, mas quando o pessoal tenta
@@ -17,3 +17,11 @@ caminho da sua máquina) e grava a contagem de pedidos por estado em
 1. Rode e leia o erro: `make rodar f=chamados/j1.py`
 2. Corrija o `chamados/j1.py` (no JupyterLab ou no seu editor) e rode de novo.
 3. Confira: `make conferir c=j1`
+
+<!-- videos:inicio -->
+## 💡 Dica de apoio (grátis)
+
+Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
+
+- [Cloud  A Revolução Tecnológica para Negócios](https://www.youtube.com/shorts/-9fWGyLAz_I) — corte rápido
+<!-- videos:fim -->

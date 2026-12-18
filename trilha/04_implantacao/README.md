@@ -2,6 +2,12 @@
 
 > ⬅️ [README](../../README.md) · Notebook: `notebooks/04_implantacao.ipynb`
 
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Aula 09 - O que é um pipeline de Machine Learning](https://www.youtube.com/watch?v=7H4eg46n2qo)
+<!-- videos:fim -->
+
 ## A história
 
 O modelo não serve de nada preso no notebook. Ele precisa ficar **atrás de um

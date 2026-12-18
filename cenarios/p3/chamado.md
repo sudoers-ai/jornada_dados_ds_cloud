@@ -1,6 +1,6 @@
 # Estouramos o orçamento e o painel não avisou
 
-**De:** Fábio, FinOps da Liga
+**De:** Rafaela, da Controladoria
 
 > Temos um teto de R$ 500 por mês na nuvem. Montei um monitor que, no meio do
 > mês, projeta o gasto do mês inteiro a partir do que já gastamos e acende um

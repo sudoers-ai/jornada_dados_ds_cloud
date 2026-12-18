@@ -1,6 +1,6 @@
 # A fatura vem num bolo só: quem gastou o quê?
 
-**De:** Heloísa, controladoria da Liga
+**De:** Rafaela, da Controladoria
 
 > A nuvem cobra tudo junto, mas cada projeto precisa saber quanto consumiu para o
 > rateio do mês. O consumo está no balde `chamados`, em `custos/eventos.csv`
