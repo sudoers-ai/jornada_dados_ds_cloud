@@ -42,7 +42,7 @@ services:
     networks: [ds_cloud_net]
 
   jupyter:
-    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA}
+    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA:-2027.1}
     container_name: ds_cloud_jupyter
     # roda com o SEU usuario: os notebooks que voce salvar continuam seus
     user: "${UID:-1000}:${GID:-1000}"
@@ -86,7 +86,7 @@ services:
     networks: [ds_cloud_net]
 
   api:
-    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA}
+    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA:-2027.1}
     container_name: ds_cloud_api
     user: "${UID:-1000}:${GID:-1000}"
     environment:
@@ -117,7 +117,7 @@ services:
   # servico de uso unico: (re)gera os dados do momento em dados/.
   # o "make subir" nao o inicia; quem o usa e o "make restaurar-momento".
   liga-dados:
-    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA}
+    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA:-2027.1}
     container_name: ds_cloud_dados
     user: "${UID:-1000}:${GID:-1000}"
     environment:
