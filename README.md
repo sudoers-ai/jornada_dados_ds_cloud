@@ -184,12 +184,12 @@ problema aparece **no seu ambiente**. São 9 chamados em três níveis: 🟢 Jú
 | `make conferir c=j1` | resolveu? sem estragar o resto? |
 | `make cenario c=0` | desfaz os chamados abertos (os seus arquivos ficam) |
 
-Cada chamado traz um script `chamados/j1.py`, que você corrige e roda com
-`make rodar f=chamados/j1.py`. O problema vive no balde `chamados` do object
-storage: nem o `make gabarito` nem o `make carregar` fecham um chamado. Comece
-pelo Júnior.
+No Júnior e no Pleno, o chamado traz um script (ex.: `chamados/p1.py`) que você
+corrige e roda com `make rodar f=chamados/p1.py`; no Sênior, você escreve a
+solução do zero (o chamado diz o nome do arquivo). O problema vive no balde
+`chamados` do object storage: nem o `make gabarito` nem o `make carregar` fecham
+um chamado. Comece pelo Júnior e suba de nível.
 
-> Hoje estão prontos os **3 Júnior**. Pleno e Sênior chegam em seguida.
 
 > Quem é da Liga Sudoers (Os escolhidos) abre os chamados pela **Jornada**, na
 > tela **Meu trabalho**, com relógio e 🪙 moedas da Liga.

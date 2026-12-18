@@ -25,11 +25,12 @@ aluno, em `.cenarios.json` e na pasta `chamados/`, os dois fora do git.
 * **🔴 Sênior:** o pedido diz o que precisa acontecer, e o como é decisão do aluno. A
   conferência roda o trabalho dele em vários casos.
 
-Hoje estão prontos os **3 Júnior** (`j1`, `j2`, `j3`). O **Pleno** (`p1`–`p3`) e o
-**Sênior** (`s1`–`s3`) entram numa entrega seguinte, no mesmo formato: cada um uma
-pasta com `chamado.md`, `dica1.md`–`dica3.md`, `modelo.py` (se houver script) e
-`cenario.py` com `abrir`/`desfazer`/`conferir`. Acrescente a letra na `ORDEM` de
-`liga/cenarios.py` já cobre todos os nove.
+Estão prontos os **9 chamados**: Júnior (`j1`–`j3`), Pleno (`p1`–`p3`) e Sênior
+(`s1`–`s3`). Cada um é uma pasta com `chamado.md`, `dica1.md`–`dica3.md` e
+`cenario.py` (`abrir`/`desfazer`/`conferir`). O `modelo.py` — o script do colega,
+que o aluno corrige — existe no Júnior e no Pleno; no Sênior o aluno escreve a
+solução do zero (o `chamado.md` diz o nome do arquivo). A `ORDEM` em
+`liga/cenarios.py` já cobre os nove.
 
 ## As regras
 

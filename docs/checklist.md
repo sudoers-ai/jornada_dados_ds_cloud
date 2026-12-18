@@ -18,3 +18,9 @@
 - [ ] 🟢 j1 — o notebook só roda na minha máquina
 - [ ] 🟢 j2 — o relatório de vendas sumiu do lugar
 - [ ] 🟢 j3 — o parceiro não consegue abrir o arquivo que mandamos
+- [ ] 🟡 p1 — a máquina ficou ligada o fim de semana
+- [ ] 🟡 p2 — a fatura do storage não para de subir
+- [ ] 🟡 p3 — estouramos o orçamento e o painel não avisou
+- [ ] 🔴 s1 — tem CPF na pasta do time
+- [ ] 🔴 s2 — a fatura vem num bolo só: quem gastou o quê?
+- [ ] 🔴 s3 — vazou a chave de acesso dentro do código
