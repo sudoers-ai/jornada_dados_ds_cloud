@@ -235,24 +235,22 @@ Os baldes da disciplina:
 Vídeos do canal da Sudoers que explicam a base do que esta disciplina põe em
 prática. São opcionais.
 
-**Antes de começar**
-- [Falando sobre Cloud](https://www.youtube.com/watch?v=KUecjxoa4AQ&list=PLD3-a_5KsN3k7ZFM6GK-Ju7lf4grBcLtI) (14 min) — o que é computação em nuvem
-- [Metodologia CRISP-DM](https://www.youtube.com/watch?v=lYmb30gK3DU&list=PLG3GQy8QFLFg) (29 min) — onde a nuvem entra num projeto de dados
+<!-- videos:inicio apoio -->
+## 📚 Material de apoio
 
-**Antes da etapa 1 — o notebook fora da máquina**
-- [Data Lake](https://www.youtube.com/watch?v=QnKoXtrKfgs&list=PLD3-a_5KsN3k7ZFM6GK-Ju7lf4grBcLtI) (11 min) — por que o dado sai da máquina e vai para o armazenamento
-- [Zonas do Data Lake](https://www.youtube.com/watch?v=LepiBOeFaIk&list=PLD3-a_5KsN3k7ZFM6GK-Ju7lf4grBcLtI) (24 min) — como organizar os baldes (cru, trabalho, entregas)
+Cortes rápidos que ajudam no dia a dia.
 
-**Antes da etapa 2 — que serviço usar**
-- [Uso da Cloud](https://www.youtube.com/watch?v=jYb3bO_-6sA&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) (3 min) — como a nuvem entra no dia a dia do time
+**Cloud e IA em 1 minuto**
 
-**Antes da etapa 3 — privacidade**
-- [Governança de Dados](https://www.youtube.com/watch?v=SaSXiymcBUE&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) (7 min) — quem pode ver o quê, e por quê
+- [Cloud  A Revolução Tecnológica para Negócios](https://www.youtube.com/shorts/-9fWGyLAz_I)
+- [Cloud Computing  A Revolução da Infraestrutura como Serviço](https://www.youtube.com/shorts/4_xWeCiYYB0)
+- [Cloud-Hybrid é o novo normal](https://www.youtube.com/shorts/wAEfPiUsmBk)
+- [Data Centers e Computação Distribuída  Nova Era](https://www.youtube.com/shorts/eoNOCNRgxjU)
+- [A IA É ESSENCIAL PARA TODAS AS EMPRESAS](https://www.youtube.com/shorts/8GQnKjAV8bM)
+<!-- videos:fim apoio -->
 
-**Antes da etapa 4 — implantação**
-- [O que é um pipeline de Machine Learning](https://www.youtube.com/watch?v=7H4eg46n2qo&list=PLG3GQy8QFLFg) (6 min) — do treino ao modelo que responde
-
-> A etapa 5 (a escolha) não tem vídeo próprio no canal: siga pelo roteiro.
+> As etapas 1 a 4 apontam cada uma os seus vídeos. A etapa 5 (a escolha) não tem
+> vídeo próprio no canal: siga pelo roteiro.
 
 Deixe seu like e comentário nos vídeos do YouTube, isso ajuda e incentiva nosso trabalho.
 

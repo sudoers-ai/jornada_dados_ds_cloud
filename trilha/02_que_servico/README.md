@@ -2,6 +2,12 @@
 
 > ⬅️ [README](../../README.md) · Notebook: `notebooks/02_que_servico.ipynb`
 
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Aula 10 - Uso da Cloud](https://www.youtube.com/watch?v=jYb3bO_-6sA)
+<!-- videos:fim -->
+
 ## A história
 
 O próximo treino precisa de uma máquina que a Liga não tem. Na nuvem, você

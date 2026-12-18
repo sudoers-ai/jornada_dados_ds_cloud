@@ -2,6 +2,12 @@
 
 > ⬅️ [README](../../README.md) · Notebook: `notebooks/03_privacidade.ipynb`
 
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Aula 02 - Governança de Dados](https://www.youtube.com/watch?v=SaSXiymcBUE)
+<!-- videos:fim -->
+
 ## A história
 
 O dado cru da Liga tem **dado pessoal**: nome, CPF, e-mail e telefone. Para
