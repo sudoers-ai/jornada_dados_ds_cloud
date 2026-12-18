@@ -1,0 +1,58 @@
+=== md
+# Etapa 4 — Implantação básica
+
+O modelo não serve de nada preso no notebook. Aqui ele vai para **trás de um
+endereço**: publicamos o modelo treinado no object storage (`lab-modelos`), e a
+**API** (que já está no ar) o carrega de lá e passa a pontuar pedidos.
+
+A prova é a que importa: a resposta da API tem que ser **igual à do notebook**.
+Ela será, porque os dois usam o mesmo artefato e a mesma função de tipos.
+=== code
+import io
+import json
+import os
+
+import joblib
+import requests
+
+from liga import modelo, nuvem
+
+API_URL = os.getenv("API_URL", "http://api:8000")
+
+# treina no balde de análise (o dado sem pessoa, da etapa 3)
+base = nuvem.ler_parquet(nuvem.LAB_TRABALHO, "pedidos.parquet")
+m = modelo.treinar(base)
+print("modelo treinado em", len(base), "pedidos")
+=== md
+## Publicar o modelo no object storage
+
+O artefato é um `.pkl` (o modelo serializado). Subir uma versão nova é só
+trocar esse objeto e chamar `/recarregar` — a API não muda nenhuma linha.
+=== code
+buf = io.BytesIO()
+joblib.dump(m, buf)
+buf.seek(0)
+nuvem.escrever_bytes(nuvem.LAB_MODELOS, "modelo.pkl", buf.getvalue())
+print("publicado: s3://%s/modelo.pkl" % nuvem.LAB_MODELOS)
+=== code
+# a API lê o modelo de novo e pontua os pedidos de exemplo
+exemplo = json.load(open(os.path.join(nuvem.RAIZ, "api", "pedido_exemplo.json")))
+requests.post(API_URL + "/recarregar", timeout=20)
+resposta = requests.post(API_URL + "/prever", json=exemplo, timeout=20).json()
+for n in resposta["resultados"]:
+    print("pedido", n["id_pedido"], "-> prob %.4f" % n["probabilidade"], "revisar" if n["revisar"] else "ok")
+=== code
+# a mesma conta, aqui no notebook: tem que dar igual
+local = modelo.prever(m, exemplo["pedidos"])
+da_api = [n["probabilidade"] for n in resposta["resultados"]]
+print("notebook:", [round(float(x), 6) for x in local])
+print("API:     ", [round(float(x), 6) for x in da_api])
+=== code
+from liga import conferir
+conferir(4)
+=== md
+## ✅ Como saber que deu certo
+
+`make conferir e=4` fecha com **Etapa 4 conferida**: o modelo está publicado, a
+API responde, e a resposta dela é igual à do notebook até a 6ª casa. Teste pelo
+navegador em `/docs`, ou pelo terminal com `make prever`.

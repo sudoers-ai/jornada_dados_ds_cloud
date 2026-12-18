@@ -1,0 +1,43 @@
+=== md
+# Etapa 3 — Privacidade
+
+O dado cru da Liga tem **dado pessoal**: nome, CPF, e-mail e telefone. Para
+treinar o antifraude, nada disso é necessário — e, pela LGPD, dado pessoal não
+deve circular por onde não precisa.
+
+A regra do time: o **balde de análise** (`lab-trabalho`) só recebe o que a
+análise usa. O dado cru, com a pessoa, fica guardado à parte (`liga-bruto`),
+com acesso restrito.
+=== code
+from liga import nuvem
+
+bruto = nuvem.ler_parquet(nuvem.LIGA_BRUTO, "pedidos.parquet")
+print("colunas do dado cru:")
+print(list(bruto.columns))
+=== md
+## Tirar o dado pessoal
+
+Removemos as colunas que identificam a pessoa e gravamos o resto no balde de
+análise. Nenhuma linha some: só as colunas pessoais.
+=== code
+pessoais = ["nome", "cpf", "email", "telefone"]
+sem_pii = bruto.drop(columns=pessoais)
+nuvem.escrever_parquet(sem_pii, nuvem.LAB_TRABALHO, "pedidos.parquet")
+
+print("colunas no balde de análise:")
+print(list(sem_pii.columns))
+print("linhas:", len(sem_pii), "(iguais ao cru:", len(bruto), ")")
+=== code
+# a prova: nenhum dado pessoal no balde de trabalho
+conferido = nuvem.ler_parquet(nuvem.LAB_TRABALHO, "pedidos.parquet")
+assert not any(c in conferido.columns for c in pessoais)
+print("sem dado pessoal no balde de análise ✔")
+=== code
+from liga import conferir
+conferir(3)
+=== md
+## ✅ Como saber que deu certo
+
+`make conferir e=3` fecha com **Etapa 3 conferida**: o balde `lab-trabalho` não
+tem nenhuma coluna pessoal, os pedidos continuam todos lá, e as somas de
+`valor_total` e o total de fraudes batem com o dado cru.

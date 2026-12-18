@@ -1,0 +1,16 @@
+{
+  "pedidos": [
+    {
+      "id_pedido": 1, "valor_total": 1200.00, "qtd_itens": 2, "peso_kg": 3.4,
+      "qtd_outras_contas_no_dispositivo": 0, "dias_de_cadastro": 400, "qtd_pedidos_total": 9,
+      "is_dispositivo_novo": false, "is_fora_da_area": false,
+      "forma_pagamento": "pix", "categoria_principal": "Livros", "uf_compra": "SP"
+    },
+    {
+      "id_pedido": 2, "valor_total": 4800.00, "qtd_itens": 4, "peso_kg": null,
+      "qtd_outras_contas_no_dispositivo": 3, "dias_de_cadastro": 12, "qtd_pedidos_total": 1,
+      "is_dispositivo_novo": true, "is_fora_da_area": false,
+      "forma_pagamento": "cartao_credito", "categoria_principal": "Eletronicos", "uf_compra": "RJ"
+    }
+  ]
+}

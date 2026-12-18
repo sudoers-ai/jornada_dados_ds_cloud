@@ -1,0 +1,42 @@
+=== md
+# Etapa 5 — A escolha
+
+Para fechar a disciplina, você monta o **plano** de nuvem do antifraude da Liga,
+atendendo três eixos: **custo**, **desempenho** e **segurança**. Os requisitos
+que a Liga exige:
+
+- **Armazenamento**: os dados ficam em armazenamento de objetos (S3).
+- **Segurança**: criptografia em repouso **e** em trânsito; o acesso segue o
+  **mínimo necessário** (menor privilégio), nunca um usuário "admin" para tudo.
+- **Custo**: o orçamento mensal cabe no teto de **R$ 500**.
+- **Retenção**: por quantos dias os dados ficam guardados.
+=== md
+## Sua vez
+
+Troque a `justificativa` abaixo pela sua: em uma ou duas frases, por que este
+plano atende custo, desempenho e segurança ao mesmo tempo.
+=== code
+from liga import nuvem
+
+plano = {
+    "armazenamento": "objeto_s3",
+    "criptografia_repouso": True,
+    "criptografia_transito": True,
+    "acesso": "minimo_necessario",
+    "orcamento_mensal": 180.00,
+    "retencao_dias": 365,
+    "justificativa": "Object storage com criptografia atende segurança a baixo "
+                     "custo; o acesso mínimo reduz o risco; o treino sob demanda "
+                     "mantém o gasto bem abaixo do teto.",
+}
+nuvem.escrever_json(plano, nuvem.LAB_ENTREGAS, "plano.json")
+print("entregue em s3://%s/plano.json" % nuvem.LAB_ENTREGAS)
+=== code
+from liga import conferir
+conferir(5)
+=== md
+## ✅ Como saber que deu certo
+
+`make conferir e=5` fecha com **Etapa 5 conferida**: o plano tem todos os campos,
+a criptografia está ligada nos dois pontos, o acesso é o mínimo necessário, o
+orçamento cabe no teto e a sua justificativa está lá. 🏁 Trilha completa.

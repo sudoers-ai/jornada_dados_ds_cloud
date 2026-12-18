@@ -1,0 +1,50 @@
+=== md
+# Etapa 1 — O notebook fora da máquina
+
+O modelo do cientista da Liga só roda no notebook dele. Quando um colega tenta
+rodar, falta o arquivo de dados: ele existe **só na máquina de quem fez**.
+
+A saída é tirar o dado de dentro da máquina e colocá-lo no **object storage**
+(armazenamento de objetos compatível com S3). A partir daí, qualquer máquina
+com acesso ao balde lê o mesmo dado — e o notebook roda igual em qualquer lugar.
+
+> O armazenamento aqui é o MinIO, mas o código é o mesmo do Amazon S3: a
+> biblioteca `boto3`, um endereço, uma chave e um segredo.
+=== code
+import os
+import pandas as pd
+from liga import nuvem
+
+# o dado como ele estava: um arquivo LOCAL, preso nesta máquina
+local = os.path.join(nuvem.RAIZ, "dados", "pedidos.parquet")
+df = pd.read_parquet(local)
+print("pedidos:", len(df))
+df.head(3)
+=== code
+# o object storage já está no ar. Estes são os baldes da disciplina:
+s3 = nuvem.cliente()
+for b in s3.list_buckets()["Buckets"]:
+    print(" -", b["Name"])
+=== md
+## Subir o dado para a nuvem
+
+`nuvem.escrever_parquet` guarda o DataFrame como um objeto no balde `liga-bruto`.
+É o mesmo que `put_object` do S3, só que já cuida de serializar o parquet.
+=== code
+nuvem.escrever_parquet(df, nuvem.LIGA_BRUTO, "pedidos.parquet")
+print("no object storage:", nuvem.listar(nuvem.LIGA_BRUTO))
+=== code
+# a prova: qualquer máquina lê o MESMO dado direto do balde, sem arquivo local
+do_storage = nuvem.ler_parquet(nuvem.LIGA_BRUTO, "pedidos.parquet")
+print("lido da nuvem:", len(do_storage), "pedidos")
+assert len(do_storage) == len(df)
+=== code
+# fiz certo?
+from liga import conferir
+conferir(1)
+=== md
+## ✅ Como saber que deu certo
+
+`make conferir e=1` deve fechar com **Etapa 1 conferida**: os pedidos da Liga
+estão no balde `liga-bruto`, com as colunas do dado cru (ainda com dado
+pessoal — isso sai na etapa 3).
