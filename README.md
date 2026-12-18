@@ -1,5 +1,7 @@
 # ☁️ Liga Sudoers — Cloud para Data Science e IA
 
+<!-- JORNADA_NOME: pendente -->
+
 > Parte da **Jornada de Dados**. Depois de treinar o antifraude no
 > [`jornada_dados_ml`](https://github.com/sudoers-ai/jornada_dados_ml), aqui ele
 > sai da sua máquina: os dados vão para o **object storage**, o ambiente vira
@@ -192,7 +194,7 @@ um chamado. Comece pelo Júnior e suba de nível.
 
 
 > Quem é da Liga Sudoers (Os escolhidos) abre os chamados pela **Jornada**, na
-> tela **Meu trabalho**, com relógio e 🪙 moedas da Liga.
+> tela **Meu trabalho**, com relógio e 🪙 tokens de conhecimento da Jornada.
 
 Para quem mantém o repositório: [como os chamados são feitos](./cenarios/README.md).
 

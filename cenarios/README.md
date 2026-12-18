@@ -38,7 +38,7 @@ solução do zero (o `chamado.md` diz o nome do arquivo). A `ORDEM` em
   nem o `make carregar` consertam.
 * **Só vale com o chamado aberto:** sem o `make cenario`, o `make conferir c=` reprova.
 * **A última linha diz o que falta**, em português: é ela que a Jornada mostra.
-* **O repositório não sabe de moedas.** O relógio, o preço das dicas e as moedas são da Jornada.
+* **O repositório não sabe de tokens.** O relógio, o preço das dicas e os tokens de conhecimento são da Jornada.
 * **Sem solução aqui:** o repositório é público. As soluções ficam num lugar privado.
 
 ## Testar
