@@ -35,11 +35,16 @@ sudo apt update && sudo apt install make
 
 Guarde o projeto no disco do Linux (`~`), não em `/mnt/c`: é muito mais rápido.
 
+Digite uma linha de cada vez:
+
 ```bash
-cd ~
+mkdir -p ~/jornada
+cd ~/jornada
 git clone https://github.com/sudoers-ai/jornada_dados_ds_cloud.git
 cd jornada_dados_ds_cloud
 ```
+
+É a mesma pasta do botão **Instalar**, então a Jornada reconhece a cópia. Se ela já estiver aberta, recarregue a página.
 
 ## 5. Siga a partir do passo 3 do README
 
