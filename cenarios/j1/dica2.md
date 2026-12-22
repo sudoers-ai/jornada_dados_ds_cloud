@@ -1,1 +1,1 @@
-**Dica 2: o que está errado.** O script faz `pd.read_parquet("/home/ana/Downloads/pedidos.parquet")` — um caminho da máquina da Ana. É exatamente o problema da disciplina: dado preso na máquina. Troque a leitura local por uma leitura do object storage.
+**Dica 2: o que está errado.** O script faz `pd.read_parquet("/home/bianca/Downloads/pedidos.parquet")` — um caminho da máquina da Bianca. É exatamente o problema da disciplina: dado preso na máquina. Troque a leitura local por uma leitura do object storage.

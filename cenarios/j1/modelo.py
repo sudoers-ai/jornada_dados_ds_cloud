@@ -15,7 +15,7 @@ from liga import nuvem
 
 # o arquivo so existe na maquina da Bianca: por isso o script quebra em qualquer
 # outra maquina. Os dados ja estao no object storage, em entrada/pedidos.parquet.
-caminho = "/home/ana/Downloads/pedidos.parquet"
+caminho = "/home/bianca/Downloads/pedidos.parquet"
 df = pd.read_parquet(caminho)
 
 por_uf = df.groupby("uf_compra")["id_pedido"].count()
