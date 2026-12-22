@@ -103,6 +103,23 @@ with open(os.path.join(RAIZ, "Makefile"), encoding="utf-8") as _fh:
     if re.search(r"^gabarit[o][\w-]*:", _fh.read(), re.M):
         erros.append("Makefile: o alvo de gabarito voltou ao curso")
 
+# quem travou e mandado a uma secao de ajuda que existe ---------------------
+_titulos, _citados = set(), []
+for _raiz, _pastas, _nomes in os.walk(RAIZ):
+    _pastas[:] = [p for p in _pastas if p not in {".git", "__pycache__", "saida", "node_modules", ".ipynb_checkpoints"}]
+    for _n in _nomes:
+        if not _n.endswith((".md", ".py", ".sh")) or _n == "conferir_docs.py":
+            continue
+        with open(os.path.join(_raiz, _n), encoding="utf-8", errors="replace") as _fh:
+            _txt = _fh.read()
+        if _n.endswith(".md"):
+            _titulos.update(re.sub(r"^\W+", "", t).strip() for t in re.findall(r"^#+[ \t]+(.+)$", _txt, re.M))
+        for _s in re.findall(r"Leia\s+o\s+«([^»]+)»\s+d[ao]\s+(?:etapa|curso),", _txt):
+            _citados.append((os.path.relpath(os.path.join(_raiz, _n), RAIZ), _s))
+for _arq, _s in _citados:
+    if _s not in _titulos:
+        erros.append("%s: manda ler o «%s», e nenhuma secao tem esse titulo" % (_arq, _s))
+
 print("links: %d   comandos make: %d   etapas: %d" % (n_links, n_make, len(etapas)))
 for e in erros:
     print("%s❌%s %s" % (R, F, e))
