@@ -24,7 +24,6 @@ Todo `make` corresponde a comandos `docker`. Rode `make ajuda` para a lista viva
 | `make conferir e=N` | confere a etapa N (0 a 5), item por item |
 | `make conferir c=j1` | confere um chamado |
 | `make progresso` | o seu placar na trilha |
-| `make gabarito e=N` | executa o notebook da etapa N por você |
 | `make prever` | manda um pedido de exemplo para a API |
 | `make rodar f=chamados/j1.py` | roda um arquivo .py no container |
 

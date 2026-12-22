@@ -46,8 +46,7 @@ o trabalho da sua máquina e colocá-lo na nuvem**, com as decisões que vêm ju
    item por item, se a etapa está completa.
 3. **Dois comandos dizem onde você está.** `make status` mostra o resumo de cada
    etapa e qual é a próxima; `make conferir e=N` confere a etapa `N`.
-4. **Travou?** Toda etapa tem gabarito: `make gabarito e=N` executa o notebook por
-   você e deixa o ambiente no ponto.
+4. 🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=N` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ---
 
@@ -199,7 +198,7 @@ problema aparece **no seu ambiente**. São 9 chamados em três níveis: 🟢 Jú
 No Júnior e no Pleno, o chamado traz um script (ex.: `chamados/p1.py`) que você
 corrige e roda com `make rodar f=chamados/p1.py`; no Sênior, você escreve a
 solução do zero (o chamado diz o nome do arquivo). O problema vive no balde
-`chamados` do object storage: nem o `make gabarito` nem o `make carregar` fecham
+`chamados` do object storage: o `make carregar` não fecha
 um chamado. Comece pelo Júnior e suba de nível.
 
 

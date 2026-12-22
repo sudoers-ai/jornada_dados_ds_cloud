@@ -32,7 +32,7 @@ LIGA_CMD_MOMENTO    = sed -n 's/.*"momento"[^"]*"\([^"]*\)".*/\1/p' dados/MOMENT
 include liga.mk
 
 .PHONY: guarda-apagar ajuda verificar subir carregar status enderecos derruba limpar logs consertar diagnostico \
-        conferir progresso gabarito prever notebooks rodar testar-trilha testar-docs \
+        conferir progresso prever notebooks rodar testar-trilha testar-docs \
         cenario dica cenarios testar-cenarios testar-sem-solucao testar-com-solucao
 
 ajuda:  ## mostra esta ajuda
@@ -103,11 +103,6 @@ progresso:   ## o seu placar: o que ja esta pronto na trilha
 	@bash scripts/esperar.sh
 	@$(PY) -m liga.progresso
 
-gabarito:    ## executa por voce o notebook de uma etapa (make gabarito e=4)
-	@test -n "$(e)" || (echo "uso: make gabarito e=<numero da etapa>" && exit 1)
-	@bash scripts/esperar.sh
-	@$(PY) -m liga.gabarito $(e)
-
 prever:      ## manda um pedido de exemplo para a API (etapa 4)
 	@curl -s -X POST http://localhost:$${PORTA_API:-9182}/prever \
 	  -H 'Content-Type: application/json' -d @api/pedido_exemplo.json; echo
@@ -164,6 +159,6 @@ testar-sem-solucao: guarda-apagar subir ## (prova publica) etapas e chamados rep
 testar-com-solucao: subir ## (prova privada) aplica SOLUCOES=<pasta>: solucoes aprovam, erradas reprovam
 	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=<pasta das solucoes>" && exit 1)
 	@test -d "$(SOLUCOES)" || { echo "A pasta de soluções não existe: $(SOLUCOES)"; exit 1; }
-	@$(MAKE) --no-print-directory testar-trilha
+	@bash scripts/trilha_privada.sh "$(SOLUCOES)" $(MAKE) --no-print-directory testar-trilha
 	@$(MAKE) --no-print-directory testar-cenarios s=$(SOLUCOES)
 	@$(MAKE) --no-print-directory testar-docs
