@@ -1,6 +1,7 @@
 # ☁️ Liga Sudoers — Cloud para Data Science e IA
 
-<!-- JORNADA_NOME: pendente -->
+> 🗺️ **Na Jornada, este curso é «A máquina que ficou ligada o fim de semana».** Você leva o trabalho para a nuvem sem depender de nenhuma máquina: dado no storage, custo sob controle e o modelo atrás de um endereço.
+> Veja onde ele fica no [Mapa da Jornada](https://sudoers-ai.github.io/#/mapa/jornada_dados_ds_cloud) e [como a Jornada funciona](https://sudoers-ai.github.io/#/como).
 
 > Parte da **Jornada de Dados**. Depois de treinar o antifraude no
 > [`jornada_dados_ml`](https://github.com/sudoers-ai/jornada_dados_ml), aqui ele
