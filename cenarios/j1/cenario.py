@@ -50,7 +50,7 @@ def conferir(aberto_em):
     esperado = _referencia()
     obtido = {str(k): int(v) for k, v in obtido.items()}
     if obtido != esperado:
-        r.append((False, "a contagem por estado não bate: esperado %s, veio %s" % (esperado, obtido)))
+        r.append((False, "a contagem por estado ainda não bate com os pedidos de entrada: veio %s" % obtido))
     else:
         r.append((True, "a contagem de pedidos por estado bate: %s" % esperado))
     return r
