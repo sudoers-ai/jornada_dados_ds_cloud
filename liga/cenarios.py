@@ -16,8 +16,8 @@ Cada chamado é uma pasta em cenarios/<c>/:
     cenario.py            abrir(), desfazer() e conferir(aberto_em). O conferir
                           devolve [(ok, texto)]. Recusa("...") se falta pré-requisito.
 
-O defeito vive no balde 'chamados' do object storage: nem o make gabarito nem
-o make carregar o consertam. O estado do aluno fica em .cenarios.json (fora do git).
+O defeito vive no balde 'chamados' do object storage: o make carregar não
+o conserta. O estado do aluno fica em .cenarios.json (fora do git).
 """
 import datetime
 import importlib.util

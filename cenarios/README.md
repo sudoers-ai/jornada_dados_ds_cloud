@@ -13,8 +13,8 @@ Para quem mantém o repositório. O aluno usa só os comandos do README.
 | `modelo.py` | o script do colega. O `make cenario` copia para `chamados/<c>.py` |
 | `cenario.py` | `abrir()`, `desfazer()` e `conferir(aberto_em)`. O `conferir` devolve `[(ok, texto)]`; `Recusa("...")` quando falta um pré-requisito |
 
-O defeito vive no balde `chamados` do object storage: nem o `make gabarito` nem o
-`make carregar` o consertam. O motor fica em `liga/cenarios.py`; o estado do
+O defeito vive no balde `chamados` do object storage: o
+`make carregar` não o conserta. O motor fica em `liga/cenarios.py`; o estado do
 aluno, em `.cenarios.json` e na pasta `chamados/`, os dois fora do git.
 
 ## Os níveis
@@ -34,8 +34,8 @@ solução do zero (o `chamado.md` diz o nome do arquivo). A `ORDEM` em
 
 ## As regras
 
-* **Nenhum atalho resolve.** O defeito fica no balde `chamados`, que nem o `make gabarito`
-  nem o `make carregar` consertam.
+* **Nenhum atalho resolve.** O defeito fica no balde `chamados`, que o `make carregar`
+  não conserta.
 * **Só vale com o chamado aberto:** sem o `make cenario`, o `make conferir c=` reprova.
 * **A última linha diz o que falta**, em português: é ela que a Jornada mostra.
 * **O repositório não sabe de tokens.** O relógio, o preço das dicas e os tokens de conhecimento são da Jornada.
