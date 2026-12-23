@@ -22,9 +22,9 @@ Comparar o custo de dois cenários e recomendar um:
 - **Sob demanda**: mais cara por hora, mas paga só as horas de treino.
 
 As tarifas e as horas estão no notebook (fixas, para a conta dar igual para
-todo mundo). Você calcula os dois custos, a economia, escolhe o cenário e
-**escreve a sua justificativa** (a sua vez). Grava tudo em
-`lab-entregas/custo.json`, no object storage.
+todo mundo). Na célula **Sua vez**, você calcula os dois custos e a economia,
+escolhe o cenário e escreve a sua justificativa. Com tudo preenchido, a célula
+grava em `lab-entregas/custo.json`, no object storage.
 
 ## ✅ Como saber que deu certo
 
@@ -33,6 +33,6 @@ make conferir e=2
 ```
 
 Fecha com **Etapa 2 conferida**: os dois custos e a economia batem com a conta,
-a recomendação é `sob_demanda` e a sua justificativa está preenchida.
+a recomendação é o cenário mais barato e a sua justificativa está preenchida.
 
 ➡️ Depois, siga para [a etapa 3](../03_privacidade/README.md).

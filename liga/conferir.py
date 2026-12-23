@@ -57,7 +57,7 @@ def etapa1():
     r = []
     if not nuvem.existe(nuvem.LIGA_BRUTO, CHAVE_BRUTO):
         r.append((False, "o balde %s ainda não tem %s: suba os dados da sua máquina para o "
-                         "object storage (passo do notebook 01)" % (nuvem.LIGA_BRUTO, CHAVE_BRUTO)))
+                         "object storage (célula «Sua vez» de notebooks/01_dados_no_storage.ipynb)" % (nuvem.LIGA_BRUTO, CHAVE_BRUTO)))
         return r
     df = nuvem.ler_parquet(nuvem.LIGA_BRUTO, CHAVE_BRUTO)
     if len(df) != N_PEDIDOS:
@@ -79,8 +79,8 @@ def etapa1():
 def etapa2():
     r = []
     if not nuvem.existe(nuvem.LAB_ENTREGAS, CHAVE_CUSTO):
-        r.append((False, "falta a sua entrega s3://%s/%s: calcule o custo dos dois cenários e grave "
-                         "(passo do notebook 02)" % (nuvem.LAB_ENTREGAS, CHAVE_CUSTO)))
+        r.append((False, "falta a sua entrega s3://%s/%s: calcule o custo dos dois cenários e preencha "
+                         "a célula «Sua vez» de notebooks/02_que_servico.ipynb" % (nuvem.LAB_ENTREGAS, CHAVE_CUSTO)))
         return r
     try:
         c = nuvem.ler_json(nuvem.LAB_ENTREGAS, CHAVE_CUSTO)
@@ -97,7 +97,8 @@ def etapa2():
             r.append((True, "'%s' confere: R$ %.2f" % (chave, esperado)))
     rec = str(c.get("recomendacao", "")).strip().lower()
     if rec not in ("sob_demanda", "sob demanda"):
-        r.append((False, "a 'recomendacao' deve ser 'sob_demanda' (é o cenário mais barato aqui)"))
+        r.append((False, "a 'recomendacao' deve ser o cenário mais barato para este uso ('sempre_ligada' ou "
+                         "'sob_demanda'): compare os dois custos"))
     else:
         r.append((True, "a recomendação é sob_demanda, o cenário mais barato"))
     just = str(c.get("justificativa", "")).strip()
@@ -116,7 +117,8 @@ def etapa3():
                          % (nuvem.LIGA_BRUTO, CHAVE_BRUTO)))
         return r
     if not nuvem.existe(nuvem.LAB_TRABALHO, CHAVE_TRAB):
-        r.append((False, "falta a versão sem dado pessoal em s3://%s/%s (passo do notebook 03)"
+        r.append((False, "falta a versão sem dado pessoal em s3://%s/%s (célula «Sua vez» de "
+                         "notebooks/03_privacidade.ipynb)"
                          % (nuvem.LAB_TRABALHO, CHAVE_TRAB)))
         return r
     bruto = nuvem.ler_parquet(nuvem.LIGA_BRUTO, CHAVE_BRUTO)
@@ -150,7 +152,8 @@ def _api(rota, metodo="get", corpo=None):
 def etapa4():
     r = []
     if not nuvem.existe(nuvem.LAB_MODELOS, CHAVE_MODELO):
-        r.append((False, "falta o modelo publicado em s3://%s/%s: treine e publique (passo do notebook 04)"
+        r.append((False, "falta o modelo publicado em s3://%s/%s: treine e publique "
+                         "(célula «Sua vez» de notebooks/04_implantacao.ipynb)"
                          % (nuvem.LAB_MODELOS, CHAVE_MODELO)))
         return r
     r.append((True, "o modelo está publicado no object storage: s3://%s/%s" % (nuvem.LAB_MODELOS, CHAVE_MODELO)))
@@ -184,7 +187,8 @@ def etapa4():
 def etapa5():
     r = []
     if not nuvem.existe(nuvem.LAB_ENTREGAS, CHAVE_PLANO):
-        r.append((False, "falta a sua entrega s3://%s/%s: monte o plano e grave (passo do notebook 05)"
+        r.append((False, "falta a sua entrega s3://%s/%s: preencha o plano na célula «Sua vez» "
+                         "de notebooks/05_a_escolha.ipynb"
                          % (nuvem.LAB_ENTREGAS, CHAVE_PLANO)))
         return r
     try:
@@ -196,6 +200,9 @@ def etapa5():
                   "acesso", "orcamento_mensal", "retencao_dias", "justificativa"):
         if chave not in p:
             r.append((False, "falta a chave '%s' no plano.json" % chave))
+        elif p[chave] is None or str(p[chave]).strip() == "":
+            r.append((False, "a chave '%s' do plano.json está vazia: preencha na célula «Sua vez» de "
+                             "notebooks/05_a_escolha.ipynb" % chave))
     if any(not ok for ok, _ in r):
         return r
     if p["criptografia_repouso"] is True and p["criptografia_transito"] is True:
@@ -208,7 +215,8 @@ def etapa5():
     elif acesso in ACESSO_MINIMO:
         r.append((True, "o acesso segue o mínimo necessário (menor privilégio): atendido"))
     else:
-        r.append((False, "descreva o 'acesso' como o mínimo necessário (ex.: 'minimo_necessario')"))
+        r.append((False, "descreva o 'acesso' com o nome do princípio que o requisito de segurança pede, "
+                         "em minúsculas, sem acento e com _ no lugar dos espaços"))
     try:
         orc = float(p["orcamento_mensal"])
         if orc <= ORCAMENTO_LIMITE:

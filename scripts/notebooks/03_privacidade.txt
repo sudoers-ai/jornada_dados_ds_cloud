@@ -11,27 +11,38 @@ com acesso restrito.
 === code
 from liga import nuvem
 
-bruto = nuvem.ler_parquet(nuvem.LIGA_BRUTO, "pedidos.parquet")
-print("colunas do dado cru:")
-print(list(bruto.columns))
+bruto = None
+if nuvem.existe(nuvem.LIGA_BRUTO, "pedidos.parquet"):
+    bruto = nuvem.ler_parquet(nuvem.LIGA_BRUTO, "pedidos.parquet")
+    print("colunas do dado cru:")
+    print(list(bruto.columns))
+else:
+    print("⬜ Falta a etapa 1: o dado cru ainda não está no storage.")
 === md
-## Tirar o dado pessoal
+## Sua vez: tirar o dado pessoal
 
-Removemos as colunas que identificam a pessoa e gravamos o resto no balde de
-análise. Nenhuma linha some: só as colunas pessoais.
+Monte em `sem_pii` uma versão de `bruto` **sem** as colunas que identificam a
+pessoa (`bruto.drop(columns=[...])`, com os nomes como aparecem na lista acima).
+Nenhuma linha some e nenhum valor muda: só saem as colunas pessoais. A célula
+grava o resultado no balde de análise.
 === code
-pessoais = ["nome", "cpf", "email", "telefone"]
-sem_pii = bruto.drop(columns=pessoais)
-nuvem.escrever_parquet(sem_pii, nuvem.LAB_TRABALHO, "pedidos.parquet")
+# Sua vez: troque o None pela versão de bruto sem as colunas pessoais
+sem_pii = None
 
-print("colunas no balde de análise:")
-print(list(sem_pii.columns))
-print("linhas:", len(sem_pii), "(iguais ao cru:", len(bruto), ")")
+if sem_pii is None:
+    print("⬜ Falta preencher sem_pii nesta célula - nada foi gravado.")
+else:
+    nuvem.escrever_parquet(sem_pii, nuvem.LAB_TRABALHO, "pedidos.parquet")
+    print("gravado em s3://%s/pedidos.parquet" % nuvem.LAB_TRABALHO)
 === code
-# a prova: nenhum dado pessoal no balde de trabalho
-conferido = nuvem.ler_parquet(nuvem.LAB_TRABALHO, "pedidos.parquet")
-assert not any(c in conferido.columns for c in pessoais)
-print("sem dado pessoal no balde de análise ✔")
+# o que ficou no balde de análise: confira se sobrou algo que identifica alguém
+if bruto is not None and nuvem.existe(nuvem.LAB_TRABALHO, "pedidos.parquet"):
+    conferido = nuvem.ler_parquet(nuvem.LAB_TRABALHO, "pedidos.parquet")
+    print("colunas no balde de análise:")
+    print(list(conferido.columns))
+    print("linhas:", len(conferido), "(no cru:", len(bruto), ")")
+else:
+    print("⬜ O balde de análise ainda está vazio: faça a célula «Sua vez».")
 === code
 from liga import conferir
 conferir(3)

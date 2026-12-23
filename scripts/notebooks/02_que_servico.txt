@@ -15,33 +15,36 @@ As tarifas e o uso (fixos, para a conta dar igual para todo mundo):
 |---|---|---|---|
 | Sempre ligada | R$ 1,80 / h | 720 (24 h × 30 dias) | ? |
 | Sob demanda | R$ 3,00 / h | 40 (o treino roda 40 h no mês) | ? |
-=== code
-sempre_ligada = round(1.80 * 720, 2)   # 24 h x 30 dias
-sob_demanda   = round(3.00 * 40, 2)    # so as horas de treino
-economia      = round(sempre_ligada - sob_demanda, 2)
-print("sempre ligada: R$ %.2f" % sempre_ligada)
-print("sob demanda:   R$ %.2f" % sob_demanda)
-print("economia:      R$ %.2f" % economia)
 === md
 ## Sua vez
 
-Em uma ou duas frases, escreva **por que** o cenário mais barato aqui é o certo
-para o treino da Liga (pense em quantas horas por mês a máquina fica de fato
-treinando). Troque o texto abaixo pelo seu.
+Faça a conta e decida. Na célula abaixo, troque cada `None` e o texto vazio:
+
+- `sempre_ligada` e `sob_demanda`: o custo no mês de cada cenário, em reais
+  (tarifa vezes as horas cobradas; pode escrever a multiplicação);
+- `economia`: quantos reais o cenário mais barato poupa no mês;
+- `recomendacao`: `"sempre_ligada"` ou `"sob_demanda"`;
+- `justificativa`: em uma ou duas frases, **por que** esse cenário é o certo para
+  o treino da Liga (pense em quantas horas por mês a máquina fica de fato
+  treinando).
 === code
+# Sua vez: preencha os cinco e rode a célula
 from liga import nuvem
 
-custo = {
-    "sempre_ligada": sempre_ligada,
-    "sob_demanda": sob_demanda,
-    "economia": economia,
-    "recomendacao": "sob_demanda",
-    "justificativa": "O treino usa a máquina poucas horas por mês; pagar 24 h "
-                     "por dia desperdiça o tempo ocioso. Sob demanda paga só as "
-                     "horas de treino.",
-}
-nuvem.escrever_json(custo, nuvem.LAB_ENTREGAS, "custo.json")
-print("entregue em s3://%s/custo.json" % nuvem.LAB_ENTREGAS)
+sempre_ligada = None     # R$ no mês
+sob_demanda = None       # R$ no mês
+economia = None          # R$ no mês
+recomendacao = None      # "sempre_ligada" ou "sob_demanda"
+justificativa = ""       # a sua frase
+
+custo = {"sempre_ligada": sempre_ligada, "sob_demanda": sob_demanda, "economia": economia,
+         "recomendacao": recomendacao, "justificativa": justificativa}
+faltam = [nome for nome, valor in custo.items() if valor is None or valor == ""]
+if faltam:
+    print("⬜ Falta preencher nesta célula:", ", ".join(faltam), "- nada foi entregue.")
+else:
+    nuvem.escrever_json(custo, nuvem.LAB_ENTREGAS, "custo.json")
+    print("entregue em s3://%s/custo.json" % nuvem.LAB_ENTREGAS)
 === code
 from liga import conferir
 conferir(2)
@@ -49,4 +52,5 @@ conferir(2)
 ## ✅ Como saber que deu certo
 
 `make conferir e=2` fecha com **Etapa 2 conferida**: os dois custos e a economia
-batem com a conta, a recomendação é `sob_demanda` e a sua justificativa está lá.
+batem com a conta, a recomendação é o cenário mais barato e a sua justificativa
+está lá.

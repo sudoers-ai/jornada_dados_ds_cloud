@@ -39,6 +39,6 @@ Todo `make` corresponde a comandos `docker`. Rode `make ajuda` para a lista viva
 | Comando | O que faz |
 |---|---|
 | `make notebooks` | gera os notebooks a partir de `scripts/notebooks/` |
-| `make testar-trilha` | executa todos os notebooks e confere |
+| `make testar-trilha` | roda os notebooks em ordem: como vêm, as etapas têm de reprovar |
 | `make testar-docs` | confere links, comandos e arquivos citados |
 | `make testar-cenarios` | abre, reprova e desfaz cada chamado |

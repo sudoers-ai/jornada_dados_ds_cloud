@@ -17,8 +17,9 @@ Preencher um plano (`lab-entregas/plano.json`) que atenda aos requisitos da Liga
 - **Custo**: orçamento mensal dentro do teto de **R$ 500**.
 - **Retenção**: por quantos dias os dados ficam guardados.
 
-E **escrever a sua justificativa** (a sua vez): por que o plano atende custo,
-desempenho e segurança ao mesmo tempo.
+O plano vem em branco na célula **Sua vez** do notebook. Preencha todos os
+campos, inclusive a sua justificativa: por que o plano atende custo, desempenho
+e segurança ao mesmo tempo.
 
 ## ✅ Como saber que deu certo
 
