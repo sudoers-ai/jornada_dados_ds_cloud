@@ -123,6 +123,7 @@ testar-docs: ## (manutencao) sentinela da familia + links, comandos make e arqui
 	@python3 checar_familia.py .
 	@python3 tests/conferir_docs.py
 	@python3 tests/test_sua_vez.py
+	@python3 tests/test_recusa.py
 	@$(MAKE) --no-print-directory conferir-videos
 
 # ---------------------------------------------------------- chamados do dia a dia
