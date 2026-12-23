@@ -68,6 +68,10 @@ def rodar(n, preencher=None, salvar=False):
 def main():
     preencher = solucao()
     salvar = "--salvar" in sys.argv
+    # o make testar-com-solucao passa --com-solucao: sem a solucao, a prova nao vale
+    if "--com-solucao" in sys.argv and not preencher:
+        print("%s❌ a solucao nao esta no clone (falta liga/gabarito.py): nada foi conferido.%s" % (R, F))
+        return 1
     reset()
     for n, nome, _ in ETAPAS:
         if conferiu(n):

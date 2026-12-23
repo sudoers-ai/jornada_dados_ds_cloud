@@ -11,7 +11,10 @@ A etapa 0 (ambiente) fica em liga/trilha.py, porque depende de coisas de
 fora (o estado dos containers) que so o shell enxerga.
 """
 import json
+import math
 import os
+import re
+import unicodedata
 
 import numpy as np
 import requests
@@ -35,7 +38,8 @@ ECONOMIA = CUSTO_SEMPRE - CUSTO_SOB_DEMANDA
 
 # ---- o plano (etapa 5): os requisitos que a Liga exige ----
 ORCAMENTO_LIMITE = 500
-ACESSO_MINIMO = {"minimo_necessario", "somente_leitura", "leitura"}
+ACESSO_MINIMO = {"minimo_necessario", "somente_leitura", "leitura",
+                 "menor_privilegio", "principio_do_menor_privilegio"}
 ACESSO_AMPLO = {"admin", "administrador", "total", "root", "tudo"}
 
 CHAVE_BRUTO = "pedidos.parquet"
@@ -50,6 +54,23 @@ def _perto(a, b, tol=0.01):
         return abs(float(a) - float(b)) <= tol
     except (TypeError, ValueError):
         return False
+
+
+def _norm(texto):
+    """«Menor Privilégio» e «menor-privilegio» viram menor_privilegio."""
+    sem = "".join(c for c in unicodedata.normalize("NFKD", str(texto).lower()) if not unicodedata.combining(c))
+    return re.sub(r"[\s\-_]+", "_", sem).strip("_")
+
+
+def _numero(valor):
+    """O numero (tambem se veio como texto), ou None se nao for um numero."""
+    if isinstance(valor, bool):
+        return None
+    try:
+        numero = float(valor)
+    except (TypeError, ValueError):
+        return None
+    return numero if math.isfinite(numero) else None
 
 
 # --------------------------------------------------------------- etapa 1
@@ -158,10 +179,14 @@ def etapa4():
         return r
     r.append((True, "o modelo está publicado no object storage: s3://%s/%s" % (nuvem.LAB_MODELOS, CHAVE_MODELO)))
     try:
-        _api("/recarregar", "post")
-        saude = _api("/health").json()
+        recarga = _api("/recarregar", "post")
+        saude = _api("/health").json() if recarga.ok else None
     except Exception as e:                           # noqa: BLE001
         r.append((False, "a API não respondeu em %s: ela está no ar? (make status)" % API_URL))
+        return r
+    if saude is None:
+        r.append((False, "a API não conseguiu carregar o modelo: o %s está vazio ou inválido. Publique de novo "
+                         "(célula «Sua vez» de notebooks/04_implantacao.ipynb)" % CHAVE_MODELO))
         return r
     if not saude.get("modelo_carregado"):
         r.append((False, "a API está no ar mas sem modelo: chame POST /recarregar depois de publicar"))
@@ -209,22 +234,30 @@ def etapa5():
         r.append((True, "criptografia em repouso e em trânsito: atendido"))
     else:
         r.append((False, "o requisito de segurança pede criptografia em repouso E em trânsito (as duas true)"))
-    acesso = str(p["acesso"]).strip().lower()
+    onde = _norm(p["armazenamento"]).split("_")
+    if {"s3", "minio", "objeto", "objetos", "object"} & set(onde):
+        r.append((True, "o armazenamento é de objetos (S3): atendido"))
+    else:
+        r.append((False, "o 'armazenamento' não é o que a Liga exige: releia o requisito de armazenamento"))
+    dias = _numero(p["retencao_dias"])
+    if dias is not None and dias > 0 and dias.is_integer():
+        r.append((True, "a retenção (%d dias) está definida" % dias))
+    else:
+        r.append((False, "a 'retencao_dias' tem que ser um número inteiro de dias, maior que zero"))
+    acesso = _norm(p["acesso"])
     if acesso in ACESSO_AMPLO:
         r.append((False, "o acesso '%s' dá poder demais: a Liga pede o mínimo necessário" % acesso))
     elif acesso in ACESSO_MINIMO:
         r.append((True, "o acesso segue o mínimo necessário (menor privilégio): atendido"))
     else:
-        r.append((False, "descreva o 'acesso' com o nome do princípio que o requisito de segurança pede, "
-                         "em minúsculas, sem acento e com _ no lugar dos espaços"))
-    try:
-        orc = float(p["orcamento_mensal"])
-        if orc <= ORCAMENTO_LIMITE:
-            r.append((True, "o orçamento (R$ %.2f) cabe no teto de R$ %d: atendido" % (orc, ORCAMENTO_LIMITE)))
-        else:
-            r.append((False, "o orçamento (R$ %.2f) passa do teto de R$ %d" % (orc, ORCAMENTO_LIMITE)))
-    except (TypeError, ValueError):
-        r.append((False, "o 'orcamento_mensal' tem que ser um número"))
+        r.append((False, "descreva o 'acesso' com o nome do princípio que o requisito de segurança pede"))
+    orc = _numero(p["orcamento_mensal"])
+    if orc is None or orc <= 0:
+        r.append((False, "o 'orcamento_mensal' tem que ser um número maior que zero"))
+    elif orc <= ORCAMENTO_LIMITE:
+        r.append((True, "o orçamento (R$ %.2f) cabe no teto de R$ %d: atendido" % (orc, ORCAMENTO_LIMITE)))
+    else:
+        r.append((False, "o orçamento (R$ %.2f) passa do teto de R$ %d" % (orc, ORCAMENTO_LIMITE)))
     just = str(p.get("justificativa", "")).strip()
     if len(just) < 20:
         r.append((False, "escreva a 'justificativa' (a sua vez): por que esse plano, em uma ou duas frases"))

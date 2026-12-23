@@ -47,15 +47,22 @@ nome `modelo.pkl`:
 === code
 # a API lê o modelo de novo e pontua os pedidos de exemplo
 exemplo = json.load(open(os.path.join(nuvem.RAIZ, "api", "pedido_exemplo.json")))
-requests.post(API_URL + "/recarregar", timeout=20)
-resposta = requests.post(API_URL + "/prever", json=exemplo, timeout=20).json()
+chamada = requests.post(API_URL + "/recarregar", timeout=20)
+if chamada.ok:
+    chamada = requests.post(API_URL + "/prever", json=exemplo, timeout=20)
+if chamada.ok:
+    resposta = chamada.json()
+else:
+    resposta = {"resultados": []}
+    print("❌ A API respondeu %s: o modelo.pkl publicado está vazio ou inválido. Publique de novo na "
+          "célula «Sua vez» (o getvalue() do buffer devolve o conteúdo inteiro)." % chamada.status_code)
 for n in resposta["resultados"]:
     print("pedido", n["id_pedido"], "-> prob %.4f" % n["probabilidade"], "revisar" if n["revisar"] else "ok")
 === code
 # a mesma conta, aqui no notebook: tem que dar igual
 da_api = [n["probabilidade"] for n in resposta["resultados"]]
 if not da_api:
-    print("⬜ A API ainda não tem modelo: publique na célula «Sua vez» e rode de novo.")
+    print("⬜ Sem resposta do modelo na API: publique na célula «Sua vez» e rode de novo.")
 if m is not None:
     local = modelo.prever(m, exemplo["pedidos"])
     print("notebook:", [round(float(x), 6) for x in local])
