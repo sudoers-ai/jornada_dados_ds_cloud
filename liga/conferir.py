@@ -39,7 +39,8 @@ ECONOMIA = CUSTO_SEMPRE - CUSTO_SOB_DEMANDA
 # ---- o plano (etapa 5): os requisitos que a Liga exige ----
 ORCAMENTO_LIMITE = 500
 ACESSO_MINIMO = {"minimo_necessario", "somente_leitura", "leitura",
-                 "menor_privilegio", "principio_do_menor_privilegio"}
+                 "menor_privilegio", "principio_do_menor_privilegio",
+                 "privilegio_minimo", "minimo_privilegio", "principio_do_privilegio_minimo"}
 ACESSO_AMPLO = {"admin", "administrador", "total", "root", "tudo"}
 
 CHAVE_BRUTO = "pedidos.parquet"
@@ -59,7 +60,7 @@ def _perto(a, b, tol=0.01):
 def _norm(texto):
     """«Menor Privilégio» e «menor-privilegio» viram menor_privilegio."""
     sem = "".join(c for c in unicodedata.normalize("NFKD", str(texto).lower()) if not unicodedata.combining(c))
-    return re.sub(r"[\s\-_]+", "_", sem).strip("_")
+    return re.sub(r"[^a-z0-9]+", "_", sem).strip("_")
 
 
 def _numero(valor):
@@ -194,7 +195,12 @@ def etapa4():
     r.append((True, "a API está servindo o modelo atrás de um endereço (%s)" % API_URL))
 
     exemplo = json.load(open(os.path.join(nuvem.RAIZ, "api", "pedido_exemplo.json"), encoding="utf-8"))
-    resposta = _api("/prever", "post", exemplo).json()
+    previsao = _api("/prever", "post", exemplo)
+    if not previsao.ok:
+        r.append((False, "a API carregou o %s, mas ele não é o modelo treinado: publique o que "
+                         "liga.modelo.treinar devolve (célula «Sua vez» de notebooks/04_implantacao.ipynb)" % CHAVE_MODELO))
+        return r
+    resposta = previsao.json()
     probas_api = [n["probabilidade"] for n in resposta["resultados"]]
     # a resposta "do notebook": o mesmo treino, nos mesmos dados do balde de analise
     base = nuvem.ler_parquet(nuvem.LAB_TRABALHO, CHAVE_TRAB) if nuvem.existe(nuvem.LAB_TRABALHO, CHAVE_TRAB) \
@@ -235,7 +241,7 @@ def etapa5():
     else:
         r.append((False, "o requisito de segurança pede criptografia em repouso E em trânsito (as duas true)"))
     onde = _norm(p["armazenamento"]).split("_")
-    if {"s3", "minio", "objeto", "objetos", "object"} & set(onde):
+    if {"s3", "minio", "objeto", "objetos", "object", "bucket", "balde"} & set(onde):
         r.append((True, "o armazenamento é de objetos (S3): atendido"))
     else:
         r.append((False, "o 'armazenamento' não é o que a Liga exige: releia o requisito de armazenamento"))

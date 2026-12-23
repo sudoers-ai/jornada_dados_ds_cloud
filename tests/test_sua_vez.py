@@ -84,14 +84,16 @@ def passa(**troca):
 
 def test_o_menor_privilegio_vale_escrito_de_varios_jeitos():
     for acesso in ("menor_privilegio", "Menor Privilégio", "principio-do-menor-privilegio",
-                   "Princípio do menor privilégio", "minimo_necessario", "Somente leitura"):
+                   "Princípio do menor privilégio", "minimo_necessario", "Somente leitura",
+                   "privilégio mínimo", "mínimo privilégio"):
         assert passa(acesso=acesso), acesso
     for acesso in ("admin", "Root", "qualquer_coisa"):
         assert not passa(acesso=acesso), acesso
 
 
 def test_o_plano_confere_armazenamento_retencao_e_orcamento():
-    for onde in ("objeto_s3", "S3", "Amazon S3", "object storage", "armazenamento de objetos"):
+    for onde in ("objeto_s3", "S3", "Amazon S3", "object storage", "armazenamento de objetos",
+                 "AWS/S3", "objetos (S3)", "bucket"):
         assert passa(armazenamento=onde), onde
     for troca in ({"armazenamento": "planilha"}, {"armazenamento": "disco local"}, {"retencao_dias": "abc"},
                   {"retencao_dias": 0}, {"retencao_dias": -3}, {"retencao_dias": 1.5},
@@ -106,6 +108,14 @@ def test_etapa4_diz_que_o_modelo_publicado_esta_vazio():
     conferir._api = lambda rota, *a, **k: mock.MagicMock(ok=rota != "/recarregar")
     linhas = conferir.etapa4()
     assert not linhas[-1][0] and "vazio ou inválido" in linhas[-1][1], linhas[-1]
+
+
+def test_etapa4_diz_que_o_objeto_publicado_nao_e_o_modelo():
+    conferir, nuvem = conferencia()
+    nuvem.existe.return_value = True
+    conferir._api = lambda rota, *a, **k: mock.MagicMock(ok=rota != "/prever")
+    linhas = conferir.etapa4()
+    assert not linhas[-1][0] and "não é o modelo treinado" in linhas[-1][1], linhas[-1]
 
 
 def test_o_notebook_4_nao_quebra_com_modelo_invalido():
