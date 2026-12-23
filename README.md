@@ -40,7 +40,8 @@ o trabalho da sua máquina e colocá-lo na nuvem**, com as decisões que vêm ju
 ## 🧭 Como a disciplina funciona
 
 1. **Cada etapa é um notebook guiado** no JupyterLab (Python + boto3). Você roda
-   célula por célula.
+   célula por célula. Em cada um há uma célula **Sua vez**, que vem em branco:
+   rodar o notebook sem fazer a sua parte não aprova a etapa.
 2. **Toda etapa termina com uma prova.** `make conferir e=N` olha o **estado** do
    ambiente — os objetos nos baldes do object storage e a resposta da API — e diz,
    item por item, se a etapa está completa.

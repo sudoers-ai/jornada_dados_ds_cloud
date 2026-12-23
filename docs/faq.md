@@ -16,7 +16,8 @@ estiver vermelho, `make subir`. O motivo de um serviço não subir: `make logs s
 (ou `s=minio`, `s=jupyter`).
 
 **`make conferir e=4` diz que a API não bate com o notebook**
-Publique o modelo de novo (rode o notebook 04 até o fim) e confira. A API lê o
+Publique o modelo de novo (com a célula «Sua vez» preenchida, rode o notebook 04
+até o fim) e confira. A API lê o
 modelo do balde `lab-modelos` quando você chama `/recarregar` — o notebook já faz
 isso.
 

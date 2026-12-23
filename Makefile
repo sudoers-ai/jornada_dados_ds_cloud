@@ -116,12 +116,13 @@ rodar:       ## roda um arquivo .py no container, como no notebook (make rodar f
 notebooks:   ## (manutencao) gera notebooks/*.ipynb a partir de scripts/notebooks/*.txt
 	@$(NO_JUPYTER) python scripts/gerar_notebooks.py
 
-testar-trilha: ## (manutencao) executa todos os notebooks, em ordem, e confere
+testar-trilha: ## (manutencao) roda os notebooks em ordem: sem a solucao, tem de reprovar
 	@$(PY) tests/testar_trilha.py $(args)
 
 testar-docs: ## (manutencao) sentinela da familia + links, comandos make e arquivos citados
 	@python3 checar_familia.py .
 	@python3 tests/conferir_docs.py
+	@python3 tests/test_sua_vez.py
 	@$(MAKE) --no-print-directory conferir-videos
 
 # ---------------------------------------------------------- chamados do dia a dia
@@ -159,6 +160,6 @@ testar-sem-solucao: guarda-apagar subir ## (prova publica) etapas e chamados rep
 testar-com-solucao: subir ## (prova privada) aplica SOLUCOES=<pasta>: solucoes aprovam, erradas reprovam
 	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=<pasta das solucoes>" && exit 1)
 	@test -d "$(SOLUCOES)" || { echo "A pasta de soluções não existe: $(SOLUCOES)"; exit 1; }
-	@bash scripts/trilha_privada.sh "$(SOLUCOES)" $(MAKE) --no-print-directory testar-trilha
+	@bash scripts/trilha_privada.sh "$(SOLUCOES)" $(MAKE) --no-print-directory testar-trilha args=--com-solucao
 	@$(MAKE) --no-print-directory testar-cenarios s=$(SOLUCOES)
 	@$(MAKE) --no-print-directory testar-docs

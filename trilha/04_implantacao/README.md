@@ -16,7 +16,8 @@ endereço**, para o sistema da Liga mandar pedidos e receber a nota de fraude.
 ## O que você vai fazer
 
 1. Treinar o modelo de antifraude no dado sem pessoa (`lab-trabalho`, da etapa 3).
-2. Publicar o modelo treinado no object storage (`lab-modelos/modelo.pkl`).
+2. **Sua vez:** publicar o modelo treinado no object storage
+   (`lab-modelos/modelo.pkl`). A célula vem só com o comentário.
 3. A **API** (que já está no ar) lê o modelo de lá e passa a pontuar pedidos.
 4. Conferir que a resposta da API é **igual à do notebook**.
 

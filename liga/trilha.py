@@ -127,7 +127,9 @@ def etapa0(estados):
     if len(achados) == ULTIMA:
         passou("os %d notebooks da trilha estão na pasta notebooks/" % ULTIMA)
     else:
-        falhou("falta(m) notebook(s) em notebooks/ (recupere com: git checkout -- notebooks/)")
+        faltam = [notebook(n) for n, _, _ in ETAPAS if not notebook_existe(n)]
+        falhou("falta(m) %s (recupere só o que falta, sem mexer no resto: git checkout -- %s)"
+               % (", ".join(faltam), " ".join(faltam)))
 
 
 # --------------------------------------------------------------- conferir e=N

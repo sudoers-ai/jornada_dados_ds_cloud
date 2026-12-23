@@ -26,7 +26,8 @@ mesmo dado, e o notebook roda igual em qualquer lugar.
 
 1. Abra o `notebooks/01_dados_no_storage.ipynb` no JupyterLab.
 2. Leia o arquivo local `dados/pedidos.parquet` (o dado preso na máquina).
-3. Suba-o para o balde `liga-bruto` com `nuvem.escrever_parquet`.
+3. **Sua vez:** escreva a linha que o sobe para o balde `liga-bruto` com
+   `nuvem.escrever_parquet` (a célula vem só com o comentário).
 4. Leia de volta **do balde** e confira que é o mesmo dado.
 
 > O armazenamento aqui é o MinIO, mas o código é o mesmo do Amazon S3: a

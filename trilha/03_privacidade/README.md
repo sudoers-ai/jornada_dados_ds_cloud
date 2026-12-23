@@ -19,7 +19,8 @@ deve circular por onde não precisa.
 Criar o **balde de análise** (`lab-trabalho`) com uma versão dos pedidos **sem
 dado pessoal**: você lê o dado cru de `liga-bruto`, remove as colunas que
 identificam a pessoa (nome, CPF, e-mail, telefone) e grava o resto em
-`lab-trabalho`. Nenhuma linha some — só as colunas pessoais.
+`lab-trabalho`. Nenhuma linha some — só as colunas pessoais. **Sua vez:** montar
+essa versão (`sem_pii`); a célula do notebook vem com `None`.
 
 > O dado cru continua guardado à parte, em `liga-bruto`, com acesso restrito. É
 > o princípio de deixar o dado pessoal **fora do ambiente de análise**.

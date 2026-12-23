@@ -13,24 +13,34 @@ que a Liga exige:
 === md
 ## Sua vez
 
-Troque a `justificativa` abaixo pela sua: em uma ou duas frases, por que este
-plano atende custo, desempenho e segurança ao mesmo tempo.
+Preencha o plano na célula abaixo, seguindo os requisitos acima:
+
+- textos entre aspas, em minúsculas, sem acento e com `_` no lugar dos espaços
+  (`armazenamento` e `acesso`);
+- as duas criptografias: `True` ou `False`;
+- `orcamento_mensal`: um número em reais; `retencao_dias`: um número de dias;
+- `justificativa`: em uma ou duas frases, por que o seu plano atende custo,
+  desempenho e segurança ao mesmo tempo.
 === code
+# Sua vez: preencha o plano e rode a célula
 from liga import nuvem
 
 plano = {
-    "armazenamento": "objeto_s3",
-    "criptografia_repouso": True,
-    "criptografia_transito": True,
-    "acesso": "minimo_necessario",
-    "orcamento_mensal": 180.00,
-    "retencao_dias": 365,
-    "justificativa": "Object storage com criptografia atende segurança a baixo "
-                     "custo; o acesso mínimo reduz o risco; o treino sob demanda "
-                     "mantém o gasto bem abaixo do teto.",
+    "armazenamento": None,           # o tipo de armazenamento que a Liga exige
+    "criptografia_repouso": None,    # True ou False
+    "criptografia_transito": None,   # True ou False
+    "acesso": None,                  # quanto de acesso cada um recebe (o nome do princípio)
+    "orcamento_mensal": None,        # R$ por mês
+    "retencao_dias": None,           # dias
+    "justificativa": "",             # a sua frase
 }
-nuvem.escrever_json(plano, nuvem.LAB_ENTREGAS, "plano.json")
-print("entregue em s3://%s/plano.json" % nuvem.LAB_ENTREGAS)
+
+faltam = [nome for nome, valor in plano.items() if valor is None or valor == ""]
+if faltam:
+    print("⬜ Falta preencher nesta célula:", ", ".join(faltam), "- nada foi entregue.")
+else:
+    nuvem.escrever_json(plano, nuvem.LAB_ENTREGAS, "plano.json")
+    print("entregue em s3://%s/plano.json" % nuvem.LAB_ENTREGAS)
 === code
 from liga import conferir
 conferir(5)

@@ -20,33 +20,53 @@ from liga import modelo, nuvem
 API_URL = os.getenv("API_URL", "http://api:8000")
 
 # treina no balde de análise (o dado sem pessoa, da etapa 3)
-base = nuvem.ler_parquet(nuvem.LAB_TRABALHO, "pedidos.parquet")
-m = modelo.treinar(base)
-print("modelo treinado em", len(base), "pedidos")
+m = None
+if nuvem.existe(nuvem.LAB_TRABALHO, "pedidos.parquet"):
+    base = nuvem.ler_parquet(nuvem.LAB_TRABALHO, "pedidos.parquet")
+    m = modelo.treinar(base)
+    print("modelo treinado em", len(base), "pedidos")
+else:
+    print("⬜ Falta a etapa 3: sem o dado de análise não há o que treinar.")
 === md
-## Publicar o modelo no object storage
+## Sua vez: publicar o modelo no object storage
 
 O artefato é um `.pkl` (o modelo serializado). Subir uma versão nova é só
 trocar esse objeto e chamar `/recarregar` — a API não muda nenhuma linha.
+
+Na célula abaixo, publique o modelo `m` no balde `nuvem.LAB_MODELOS`, com o
+nome `modelo.pkl`:
+
+1. serialize o modelo na memória, com `joblib.dump` num `io.BytesIO()`;
+2. envie os bytes com `nuvem.escrever_bytes(balde, nome, bytes)` (o
+   `getvalue()` do buffer devolve o conteúdo inteiro).
 === code
-buf = io.BytesIO()
-joblib.dump(m, buf)
-buf.seek(0)
-nuvem.escrever_bytes(nuvem.LAB_MODELOS, "modelo.pkl", buf.getvalue())
-print("publicado: s3://%s/modelo.pkl" % nuvem.LAB_MODELOS)
+# Sua vez: serialize o modelo m e publique como "modelo.pkl" no balde dos modelos
+
+
+
 === code
 # a API lê o modelo de novo e pontua os pedidos de exemplo
 exemplo = json.load(open(os.path.join(nuvem.RAIZ, "api", "pedido_exemplo.json")))
-requests.post(API_URL + "/recarregar", timeout=20)
-resposta = requests.post(API_URL + "/prever", json=exemplo, timeout=20).json()
+chamada = requests.post(API_URL + "/recarregar", timeout=20)
+if chamada.ok:
+    chamada = requests.post(API_URL + "/prever", json=exemplo, timeout=20)
+if chamada.ok:
+    resposta = chamada.json()
+else:
+    resposta = {"resultados": []}
+    print("❌ A API respondeu %s: o modelo.pkl publicado está vazio ou inválido. Publique de novo na "
+          "célula «Sua vez» (o getvalue() do buffer devolve o conteúdo inteiro)." % chamada.status_code)
 for n in resposta["resultados"]:
     print("pedido", n["id_pedido"], "-> prob %.4f" % n["probabilidade"], "revisar" if n["revisar"] else "ok")
 === code
 # a mesma conta, aqui no notebook: tem que dar igual
-local = modelo.prever(m, exemplo["pedidos"])
 da_api = [n["probabilidade"] for n in resposta["resultados"]]
-print("notebook:", [round(float(x), 6) for x in local])
-print("API:     ", [round(float(x), 6) for x in da_api])
+if not da_api:
+    print("⬜ Sem resposta do modelo na API: publique na célula «Sua vez» e rode de novo.")
+if m is not None:
+    local = modelo.prever(m, exemplo["pedidos"])
+    print("notebook:", [round(float(x), 6) for x in local])
+    print("API:     ", [round(float(x), 6) for x in da_api])
 === code
 from liga import conferir
 conferir(4)
